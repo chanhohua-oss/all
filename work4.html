@@ -1,0 +1,819 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026 台灣設計展觀展心得與設計發想紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3fddff7a-c9eb-8088-b7c5-f8d5f0049777" class="page sans"><header><h1 class="page-title" dir="auto">2026 台灣設計展觀展心得與設計發想紀錄</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="3fddff7a-c9eb-8086-a255-d36b5612c5d4" class="" dir="auto">一、設計不只是觀看，也可以參與</h2><p id="3fddff7a-c9eb-8068-a479-fae3ec4f43ff" class="" dir="auto">這次參觀 2026 台灣設計展，除了海報之外，也看到了很多不同類型的作品。展覽設計了許多互動內容，因此不論大人或小朋友，都很適合來參觀。</p><h3 id="3fddff7a-c9eb-8012-aefe-f13aff4b7132" class="" dir="auto">1. 互動設計帶來的觀展體驗</h3><p id="3fddff7a-c9eb-802f-88aa-fd0122293706" class="" dir="auto">大多數作品呈現理念的方式，都和我以前認知中的設計不太一樣。展覽中有很多可以蓋章、互動領取小禮物的活動，也有按按鈕、使用手環投票等設計。</p><p id="3fddff7a-c9eb-8007-b3dd-eb334a4e7096" class="" dir="auto">這些互動讓我覺得，自己與展覽之間的距離沒有那麼遙遠。我不再只是站在作品前觀看，而是感覺自己似乎也成為展覽的一部分。</p><p id="3fddff7a-c9eb-80c7-8108-ddcd62f83a51" class="" dir="auto">例如，我的投票結果可能會顯示給下一位觀眾看，讓自己的參與成為展覽內容的一部分。這讓我意識到，設計不一定只是靜態的視覺呈現，也可以透過互動，讓觀眾參與作品、影響作品，進而產生與展覽的連結。</p><h3 id="3fddff7a-c9eb-80e0-92fa-f92ba611856c" class="" dir="auto">2. 設計素材帶來的收穫</h3><p id="3fddff7a-c9eb-8017-82e6-c44641c2d9c1" class="" dir="auto">這次展覽中，我拿到了很多有設計感的海報與傳單，可以作為日後進行設計時的養分。</p><p id="3fddff7a-c9eb-8090-92d8-ca5996c5800b" class="" dir="auto">對我而言，這些作品不只是展覽紀念品，也是可以持續觀察、收藏與研究的視覺素材。這讓我感到非常開心。</p><h2 id="3fddff7a-c9eb-80ce-8cec-d1b483df8c1b" class="" dir="auto">二、對海報設計的觀察與評價</h2><p id="3fddff7a-c9eb-8083-9ed1-f584e76b968b" class="" dir="auto">這次展覽讓我印象最深刻的，除了互動體驗之外，就是一些我認為不好看的海報，以及 AI 感很強烈的作品與展間。（國際流）</p><figure id="3fddff7a-c9eb-80ed-85d0-f54e85effc99" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%B1%95%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E5%B0%8F%E6%B5%B7%E5%A0%B1.jpg" dir="ltr"><a href="./小海報.jpg"><img style="width:704px" src="./小海報.jpg"/></a></figure><p id="3fddff7a-c9eb-802a-b4d8-e83b9dacf628" class="" dir="auto">這些作品的呈現方式和我原本認為的設計有所不同，部分作品甚至讓我覺得缺乏美感。</p><h3 id="3fddff7a-c9eb-808d-a10c-e9d52bb247f6" class="" dir="auto">1. 我如何評價一張海報？</h3><p id="3fddff7a-c9eb-802e-a955-cc06db1109ec" class="" dir="auto">我通常會先看海報是否具有吸引力、視覺上是否好看，再看它的創意，最後才是作品與主題之間的契合程度。</p><p id="3fddff7a-c9eb-8070-af4d-ceb2cca3bcff" class="" dir="auto">這代表視覺美感對我而言，是評價設計時很重要的起點。</p><p id="3fddff7a-c9eb-800b-8497-dec557638391" class="" dir="auto">不過，這次觀展也讓我開始思考：如果一件作品具有理念或創意，但視覺呈現不符合我的美感期待，我是否仍然會欣賞它？</p><p id="3fddff7a-c9eb-8070-b373-e5bd30db5b36" class="" dir="auto">我目前的感受是，作品有理念不代表視覺呈現就不需要被檢視。即使了解創作者的想法，也不一定能改變我對作品的視覺評價。</p><h3 id="3fddff7a-c9eb-8086-b4a1-ee80893cf85f" class="" dir="auto">2. 大型海報與小型海報的差異</h3><p id="3fddff7a-c9eb-8023-8730-c4ef9300a033" class="" dir="auto">我和同學在觀展時，發現自己有時更喜歡小型海報，而不是大型海報。</p><p id="3fddff7a-c9eb-800f-a167-e808fd00218c" class="" dir="auto">部分大型海報雖然佔據很大的空間，但呈現出來的視覺效果並沒有與它的尺寸相稱，讓我覺得有些不成比例。</p><p id="3fddff7a-c9eb-8090-aefd-f161f9c603e7" class="" dir="auto">這讓我開始注意到，作品的尺寸與視覺效果之間不一定會形成正比。尺寸大不代表作品就更有吸引力，也不代表它能帶來更強烈的視覺感受。</p><h3 id="3fddff7a-c9eb-80ad-a27f-ecc1c86b2eef" class="" dir="auto">3. 「Soaring City」海報帶來的疑問</h3><p id="3fddff7a-c9eb-8099-8199-fbafefe24e0f" class="" dir="auto">我覺得這張海報不好看，畫面中出現了一串燈籠與 UFO 等元素，但整體視覺讓我感到不協調。</p><p id="3fddff7a-c9eb-8012-9f6e-d31c63f7cd2f" class="" dir="auto">作品的說明提到了過去、現在與未來之間的延續性，但這樣的解釋並沒有讓我真正理解畫面中燈籠等元素的安排。</p><p id="3fddff7a-c9eb-8067-9013-cb279a2fca5a" class="" dir="auto">對我而言，即使作品有理念，如果畫面本身無法讓我感受到元素之間的關係，文字說明也不一定能消除我的疑惑。</p><p id="3fddff7a-c9eb-805a-b9f8-d285e75b6d51" class="" dir="auto">這不代表作品一定沒有理念，而是它目前的視覺呈現與理念說明，沒有成功地說服我。</p><figure id="3fddff7a-c9eb-806d-80ed-d31d78056e07" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%B1%95%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E9%86%9C%E6%B5%B7%E5%A0%B1.jpg" dir="ltr"><a href="./醜海報.jpg"><img style="width:704px" src="./醜海報.jpg"/></a></figure><h3 id="3fddff7a-c9eb-808d-8112-d6805b76d49d" class="" dir="auto">4. AI 生成的桃園海報</h3><p id="3fddff7a-c9eb-80fe-9a04-c02155f4ac1b" class="" dir="auto">有一張使用 AI 生成的桃園海報，讓我覺得它的概念其實很有創意。</p><p id="3fddff7a-c9eb-80a5-b8d1-dbe38ce6a0dd" class="" dir="auto">作品嘗試運用與桃園有關的圖像來組成「桃園」兩個字。這個概念本身很有發展空間，也讓我覺得有趣。</p><p id="3fddff7a-c9eb-8097-8a2b-fff45a7e3b72" class="" dir="auto">然而，畫面中的部分人物與物件出現了明顯的 AI 生成痕跡，例如騎腳踏車的女孩與樹木等細節，使我覺得作品的完成度受到影響。</p><p id="3fddff7a-c9eb-80e7-81d3-f45888fa7723" class="" dir="auto">如果沒有這些明顯的瑕疵，我會更喜歡這張海報。</p><p id="3fddff7a-c9eb-808a-9c3b-d233a24cc084" class="" dir="auto">這讓我意識到，AI 可以幫助創作者實現具有創意的概念，但如果生成結果沒有經過仔細檢查與修正，仍然可能影響作品的品質。</p><figure id="3fddff7a-c9eb-8093-a1ec-e94e21fa40fd" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%B1%95%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/ai%E6%B5%B7%E5%A0%B1%E5%A4%A7.jpg" dir="ltr"><a href="./ai海報大.jpg"><img style="width:704px" src="./ai海報大.jpg"/></a></figure><figure id="3fddff7a-c9eb-80a3-a907-f885eca446ca" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/ai%E6%B5%B7%E5%A0%B1%E5%B0%8F.jpg" dir="ltr"><a href="./ai海報小.jpg"><img style="width:703.984375px" src="./ai海報小.jpg"/></a></figure><h2 id="3fddff7a-c9eb-804b-95ed-d25920caf51b" class="" dir="auto">三、設計的價值：創作過程與最終呈現</h2><p id="3fddff7a-c9eb-80fd-a8b7-cb6ee1ad0f8f" class="" dir="auto">這次觀展讓我開始思考，評價一件設計作品時，我究竟更重視創作過程，還是最後呈現出來的結果？</p><p id="3fddff7a-c9eb-801f-be60-e811b4db59a2" class="" dir="auto">假設有兩張海報：</p><ul id="3fddff7a-c9eb-80b2-bfeb-dfabc896a0c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">第一張完全由 AI 生成，概念普通，但視覺精緻。</li></ul><ul id="3fddff7a-c9eb-800c-9720-c775467b91d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">第二張由設計師親自拍攝、剪貼與排版，概念很有創意，但畫面沒有第一張精緻。</li></ul><p id="3fddff7a-c9eb-803b-bbd1-c8d6f44b9ffe" class="" dir="auto">我會考慮兩張作品的創意、視覺效果，以及創作過程所展現的技術與投入。</p><p id="3fddff7a-c9eb-8056-a536-fa048013258e" class="" dir="auto">對我而言，如果兩張作品的完成度相近，我會更重視設計師親自拍攝、剪貼與排版的作品，因為我欣賞其中的技術、過程與努力。</p><p id="3fddff7a-c9eb-8042-beff-f475c1c64fa3" class="" dir="auto">這不一定代表 AI 生成的作品毫無價值，而是我認為，創作過程本身也可能是作品價值的一部分。</p><h3 id="3fddff7a-c9eb-80a9-90d0-c7aaa4593fa4" class="" dir="auto">我對 AI 設計的疑問</h3><p id="3fddff7a-c9eb-80f6-be34-e6f9b36aac76" class="" dir="auto">為什麼有些人會覺得 AI 創作讓作品「掉價」？</p><p id="3fddff7a-c9eb-80b5-bd22-c9fde17ff7ec" class="" dir="auto">我開始思考，這種感受是否與以下因素有關：</p><ol type="1" id="3fddff7a-c9eb-8005-a198-c5efc8b9d9e2" class="numbered-list" start="1" dir="auto"><li>努力程度的感知：當作品似乎能快速生成時，觀眾可能會覺得創作者沒有投入足夠的時間與心力。</li></ol><ol type="1" id="3fddff7a-c9eb-80ff-b7a5-c6bddf83f2fa" class="numbered-list" start="2" dir="auto"><li>視覺上的相似性：AI 生成的作品有時會出現相似的構圖、人物特徵或風格，讓作品缺乏獨特性。</li></ol><ol type="1" id="3fddff7a-c9eb-8076-b461-f77925f5b575" class="numbered-list" start="3" dir="auto"><li>個人觀點的呈現：如果作品只是生成一張漂亮的圖片，卻沒有讓人感受到創作者自己的觀察與想法，就可能讓人覺得缺乏個性。</li></ol><ol type="1" id="3fddff7a-c9eb-80ce-8f85-dc53d3cb43af" class="numbered-list" start="4" dir="auto"><li>創作倫理：AI 訓練資料的來源、藝術家的權益，以及是否揭露 AI 的使用方式，也可能影響人們對作品的評價。</li></ol><p id="3fddff7a-c9eb-807b-89f6-cd2727372fdd" class="" dir="auto">我注意到，身邊有不少人反對 AI 創作，尤其是 AI 痕跡非常明顯的作品。</p><p id="3fddff7a-c9eb-805c-add1-d1c8aea764ba" class="" dir="auto">我也開始思考，自己是否反對 AI 本身，還是反對那些沒有充分發揮概念、缺乏細節修正，或看起來只是快速生成就直接交付的作品。</p><p id="3fddff7a-c9eb-80c1-915f-df0468a04a67" class="" dir="auto">目前，我對 AI 設計的看法仍然可以繼續探索，但我確定自己在意的是創意、完成度、視覺美感，以及創作者是否真正投入思考。</p><h2 id="3fddff7a-c9eb-80f5-a15f-cd55bd68afb2" class="" dir="auto">四、從桃園轉向台北：尋找更貼近自己的主題</h2><p id="3fddff7a-c9eb-8010-86f1-d61ab05659f6" class="" dir="auto">在討論設計方向時，我開始覺得「設計桃園」對自己而言有些遙遠，因此決定改以台北為主題。</p><p id="3fddff7a-c9eb-801c-bbf4-d31c1cd483e7" class="" dir="auto">我希望從自己比較熟悉、容易產生連結的城市出發，尋找適合發展成設計作品的元素。</p><p id="3fddff7a-c9eb-8051-8d76-d4fba5c72391" class="" dir="auto">相較於直接列出台北的地標、景點或特色，我更想先從城市名稱本身思考。</p><h2 id="3fddff7a-c9eb-80a8-b975-d0d9a2299db3" class="" dir="auto">五、設計台北：從「北」這個字出發</h2><p id="3fddff7a-c9eb-8024-a113-eeeb56ec1cc0" class="" dir="auto">如果要設計一張以台北為主題的海報，我第一個想到的元素是「北」這個字。</p><p id="3fddff7a-c9eb-80ba-bf67-f8700f9a30da" class="" dir="auto">這個想法主要來自兩個原因。</p><h3 id="3fddff7a-c9eb-8045-b834-c51d868da42b" class="" dir="auto">1. 語意上的原因：因為它是台北</h3><p id="3fddff7a-c9eb-80b5-96e3-d5550627bbc4" class="" dir="auto">「北」是「台北」名稱中的重要元素，能夠直接與城市主題產生連結。</p><p id="3fddff7a-c9eb-80ac-a498-d6e09e3a43e4" class="" dir="auto">我希望從文字本身出發，而不只是將台北 101、捷運、夜市等常見的城市意象放進海報。</p><p id="3fddff7a-c9eb-80a7-9c18-d28772b33d03" class="" dir="auto">從城市名稱出發，也許能找到更具有個人特色的視覺發展方式。</p><h3 id="3fddff7a-c9eb-80ea-886d-fce52c42af6d" class="" dir="auto">2. 字形上的原因：具有對稱感與操作空間</h3><p id="3fddff7a-c9eb-801b-8998-da6e10e19ccd" class="" dir="auto">我認為「北」是一個在視覺上具有發揮空間的字。</p><p id="3fddff7a-c9eb-803f-aad8-cb203e20275b" class="" dir="auto">它的左右結構具有一定程度的對稱與呼應感，能夠讓我從字形本身探索設計的可能性。</p><p id="3fddff7a-c9eb-8038-9553-da0fa38bbd27" class="" dir="auto">我也認為這個字比較容易進行扁平化、幾何化，以及其他形式上的操作。</p><p id="3fddff7a-c9eb-8048-a711-d7339010a61b" class="" dir="auto">因此，我選擇「北」作為設計起點，不只是因為它與台北有關，也是因為它本身的字形能夠成為設計素材。</p><h2 id="3fddff7a-c9eb-80bd-8315-c3b7a11623ca" class="" dir="auto">六、目前可能發展的視覺方向</h2><p id="3fddff7a-c9eb-80e5-9118-d9d57d34b9d3" class="" dir="auto">以「北」作為主要元素，我目前可以考慮以下幾種設計方式：</p><h3 id="3fddff7a-c9eb-80b4-b6ac-e29692840f2e" class="" dir="auto">方向 A：保留漢字辨識度</h3><p id="3fddff7a-c9eb-8017-baff-c71a8c00403e" class="" dir="auto">保留「北」原本的字形與辨識度，透過比例、筆畫、色彩、構圖或扁平化等方式，讓文字本身成為視覺焦點。</p><h3 id="3fddff7a-c9eb-8019-a281-deffbb9f326a" class="" dir="auto">方向 B：幾何化與圖形化</h3><p id="3fddff7a-c9eb-8016-ba16-fa119429043a" class="" dir="auto">將「北」的筆畫與結構簡化，運用幾何形狀重新組合，探索字體與圖形之間的關係。</p><h3 id="3fddff7a-c9eb-803b-8798-e6c05b4072dc" class="" dir="auto">方向 C：將城市元素融入字形</h3><p id="3fddff7a-c9eb-80a7-8ef6-cb71ec854de7" class="" dir="auto">未來也可以嘗試將台北的街道、建築、招牌或其他城市元素融入「北」的筆畫之中，讓城市意象成為字形的一部分，而不是單純的裝飾。</p><p id="3fddff7a-c9eb-8045-a094-e790833a06e1" class="" dir="auto">以上都是目前可以探索的方向，尚未決定最終採用哪一種方式。</p><h2 id="3fddff7a-c9eb-80b0-9fd0-d43aa5bf6039" class="" dir="auto">七、目前的核心思考</h2><p id="3fddff7a-c9eb-80de-aa13-c2369f8e3f0e" class="" dir="auto">這次觀展讓我重新思考設計的意義。</p><p id="3fddff7a-c9eb-8013-a908-fb0841bc581d" class="" dir="auto">我發現自己不只在意作品是否具有創意，也很在意最後的視覺呈現、細節、完成度，以及作品是否能夠讓我產生連結。</p><p id="3fddff7a-c9eb-8019-ba18-d12019951ad5" class="" dir="auto">互動設計讓我感受到，設計可以不只是被觀看，也可以讓觀眾參與其中；而我對海報與 AI 作品的評價，則讓我開始思考美感、創意、製作過程與作品價值之間的關係。</p><p id="3fddff7a-c9eb-8026-8bc6-dca83a205c77" class="" dir="auto">在新的設計構想中，我決定從比較熟悉的台北出發，並以「北」這個字作為主要視覺元素。</p><p id="3fddff7a-c9eb-80d8-97af-cc785e3adeeb" class="" dir="auto">我希望透過文字的結構、對稱感與圖形變化，探索城市名稱本身可以發展出的設計可能性。</p><h2 id="3fddff7a-c9eb-8083-92ac-fdf4fe5e960e" class="" dir="auto">八、下一步待思考的問題</h2><ol type="1" id="3fddff7a-c9eb-80c5-8a8b-cd81bb68d96b" class="numbered-list" start="1" dir="auto"><li>我希望觀眾看到「北」時，第一時間產生什麼感受？</li></ol><ol type="1" id="3fddff7a-c9eb-80b4-8021-c100b03a3dc6" class="numbered-list" start="2" dir="auto"><li>我希望保留「北」的文字辨識度，還是將它轉化成抽象圖形？</li></ol><ol type="1" id="3fddff7a-c9eb-80a3-8322-dec29f6e118b" class="numbered-list" start="3" dir="auto"><li>如何讓作品不只是形式上的美觀，也能與台北這座城市產生連結？</li></ol><ol type="1" id="3fddff7a-c9eb-80a9-857c-cbc349eca8a7" class="numbered-list" start="4" dir="auto"><li>如果加入城市元素，哪些元素能真正與字形融合，而不是淪為裝飾？</li></ol><ol type="1" id="3fddff7a-c9eb-8054-a721-e7c74eb87448" class="numbered-list" start="5" dir="auto"><li>我如何在追求美感的同時，保留自己的觀察、創意與設計特色？</li></ol><h2 id="3fddff7a-c9eb-805f-9233-e23d35aec06f" class="" dir="auto">九、實際創作嘗試</h2><p id="3fddff7a-c9eb-805c-a8ae-d342926335de" class="" dir="auto">（非ai生成，自行用canva排版設計）</p><figure id="3fddff7a-c9eb-8030-ba5a-cab0b8d18d8f" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%B1%95%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E6%9C%AA%E5%91%BD%E5%90%8D%E8%A8%AD%E8%A8%88.png" dir="ltr"><a href="./未命名設計.png"><img style="width:703.984375px" src="./未命名設計.png"/></a></figure><p id="3fddff7a-c9eb-8048-bc66-f0b2926195ea" class="" dir="auto">
+</p><h2 id="3fddff7a-c9eb-807f-bb04-e85ee4f70591" class="" dir="auto">十、圖卡</h2><figure id="3fddff7a-c9eb-808c-9811-d670d4b78d2f" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E5%8F%B0%E5%8C%97%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83%E8%A6%96%E8%A6%BA%E7%AD%86%E8%A8%98.png" dir="ltr"><a href="./台北設計思考視覺筆記.png"><img style="width:704px" src="./台北設計思考視覺筆記.png"/></a></figure><h2 id="3fddff7a-c9eb-8008-8b04-f523dc2c152e" class="" dir="auto">十一、心得感想</h2><p id="3fddff7a-c9eb-8093-861e-d14743f00a7e" class="" dir="auto">這次參觀 2026 台灣設計展，除了海報之外，我也看到了許多不同類型的作品。展覽中設計了豐富的互動內容，讓整體觀展體驗變得更加有趣，因此我認為這是一個很適合不同年齡層參與的展覽，不論是大人還是小朋友，都能在其中找到樂趣。</p><p id="3fddff7a-c9eb-803e-9d71-f5db9ac384cc" class="" dir="auto">這次觀展最令我印象深刻的，是許多作品呈現理念的方式都與我過去對設計的認知有所不同。展場中有許多可以蓋章、互動領取小禮物的活動，也有透過按鈕操作、使用手環投票等方式參與的設計。這些互動讓我感覺自己與展覽之間的距離不再那麼遙遠。我不只是站在作品前觀看，而是能夠親自參與其中，甚至成為展覽的一部分。例如，我的投票結果可能會呈現給下一位觀眾，讓我的參與繼續影響後續的觀展體驗。這讓我感受到，設計不一定只是單向地傳遞訊息，也可以透過互動，讓觀眾與作品產生更直接的連結。</p><p id="3fddff7a-c9eb-8009-abc9-e833cc4cf6f3" class="" dir="auto">此外，這次展覽也讓我收穫了許多具有設計感的海報與傳單。對我而言，這些不只是觀展的紀念品，也能成為日後進行設計時的參考素材與靈感來源。能夠親自接觸、收藏這些作品，並從中觀察不同的視覺呈現方式，讓我感到非常開心，也讓這次觀展對我而言更有意義。</p><p id="3fddff7a-c9eb-808e-950e-debebcf9449e" class="" dir="auto">然而，這次展覽中最令我印象深刻的，除了豐富的互動體驗，還有一些我認為不太美觀的海報，以及 AI 生成感相當強烈的作品與展間。這些作品的呈現方式與我原本認為的設計有所不同，部分作品甚至讓我感覺缺乏美感，也因此引發了我的思考：設計是否只要具有理念或創意，就足以成立？還是說，視覺呈現本身也同樣重要？</p><p id="3fddff7a-c9eb-80bc-a4f2-fb21f5ffbea9" class="" dir="auto">我認為這次觀展讓我看見設計不只有我過去熟悉的樣貌。它可以透過互動拉近作品與觀眾的距離，也可以運用不同的形式傳達理念。同時，面對不符合自己審美的作品，我也開始意識到，自己對設計的評價仍然很重視視覺美感與整體完成度。這些感受讓我有機會重新檢視自己對設計的理解，也讓我更清楚自己在欣賞作品時所重視的面向。對我而言，這次展覽不只是一次觀賞作品的經驗，更是一個累積視覺素材、探索設計可能性，以及重新思考自己設計觀念的機會。</p><p id="3fddff7a-c9eb-801d-a0fc-e15db39719bf" class="" dir="auto">
+</p><h2 id="3fddff7a-c9eb-804c-9391-c2b2627d8f4e" class="" dir="auto">十二、自拍</h2><figure id="3fddff7a-c9eb-8052-8767-e68248f22ba0" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E8%87%AA%E6%8B%8D.jpg" dir="ltr"><a href="./自拍.jpg"><img style="width:704px" src="./自拍.jpg"/></a></figure><figure id="3fddff7a-c9eb-80cb-946b-cef040f5b3c9" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E8%87%AA%E6%8B%8D%E4%B8%80%E4%B8%80%E3%80%81.jpg" dir="ltr"><a href="./自拍一一、.jpg"><img style="width:704px" src="./自拍一一、.jpg"/></a></figure><figure id="3fddff7a-c9eb-8084-9801-e5b980b2ec4a" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E8%87%AA%E6%8B%8D%E4%BA%8C%E4%BA%8C.jpg" dir="ltr"><a href="./自拍二二.jpg"><img style="width:704px" src="./自拍二二.jpg"/></a></figure><figure id="3fddff7a-c9eb-80f3-867b-c664e67ba63b" class="image" data-notion-image="2026%20%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E8%A7%80%E5%BF%83%E5%BE%97%E8%88%87%E8%A8%AD%E8%A8%88%E7%99%BC%E6%83%B3%E7%B4%80%E9%8C%84/%E8%87%AA%E6%8B%8D%E4%B8%89%E4%B8%89.jpg" dir="ltr"><a href="./自拍三三.jpg"><img style="width:704px" src="./自拍三三.jpg"/></a></figure><h2 id="3fddff7a-c9eb-8095-907d-d7d0fc2dbed7" class="" dir="auto">十三、對話連結</h2><p id="3fddff7a-c9eb-802b-81d7-c16ce4a67267" class="" dir="auto"><a href="https://chatgpt.com/share/6ad463f4-6190-83ee-bdcc-090df409d81d">https://chatgpt.com/share/6ad463f4-6190-83ee-bdcc-090df409d81d</a></p><p id="3fddff7a-c9eb-80f1-96c0-f562323fa54f" class="" dir="auto">
+</p><h2 id="3fddff7a-c9eb-80d7-bbe5-c90940f0dd25" class="" dir="auto">十四、影片連結</h2><figure id="3fddff7a-c9eb-802c-b439-eb30d66275dc" dir="ltr"><div class="source">https://drive.google.com/file/d/1RRYlFH1AVPOvyNHUyJTwDyxvODKI-Nx9/view?usp=sharing</div></figure><p id="3fddff7a-c9eb-8008-9af0-ece59ea29b22" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
