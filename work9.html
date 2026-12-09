@@ -1,0 +1,860 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2027 基督教人物藝術月曆｜企劃整理</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="430dff7a-c9eb-8091-b46e-db1ec8a9ff5d" class="page sans"><header><h1 class="page-title" dir="auto">2027 基督教人物藝術月曆｜企劃整理</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><blockquote id="430dff7a-c9eb-8049-96d3-f382d5ebb336" class="" dir="auto"><strong>用途：</strong> 將三個對話視窗中關於 2027 月曆作業的主題發想、人物故事、經文、藝術作品、封面方向、版面規格與節日資料集中整理，方便在 Notion 持續編輯。<p id="430dff7a-c9eb-80df-8c47-c15d5d8a48fc" class="" dir="auto"><strong>目前主題方向：</strong> 以十二位聖經人物為主角，搭配古典宗教藝術作品、人物故事、代表經文與每月月曆。</p></blockquote><hr id="430dff7a-c9eb-80db-bf5e-d8503c0440fe" dir="auto"/><h2 id="430dff7a-c9eb-8038-98f2-d2eb99c0c8a6" class="" dir="auto">1. 作業規格與輸出需求</h2><ul id="430dff7a-c9eb-8092-b7b6-e136f0d0bac8" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">共需繳交 <strong>13 張 PNG</strong></span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-809a-8bfa-f23b5604e8be" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">1 張封面 + 12 張月份頁</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-807f-bfd6-e1ec305a4249" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">尺寸：<strong>A5</strong></span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8091-b87f-c89a4000210c" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">建議方向：直式</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8039-baff-c11deb1866db" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">建議輸出尺寸：<strong>1748 × 2480 px（300 dpi）</strong></span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8091-b9e8-f5a922c4318d" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">檔案格式：PNG</span><div class="indented"></div></li></ul><h3 id="430dff7a-c9eb-80ce-b6c4-e83e93fde309" class="" dir="auto">建議工作流程</h3><ol type="1" id="430dff7a-c9eb-806f-9c84-c73a59cac00b" class="numbered-list" start="1" dir="auto"><li>確認十二位人物、故事、經文與關鍵字。</li></ol><ol type="1" id="430dff7a-c9eb-80e8-9ece-fbf2edb33234" class="numbered-list" start="2" dir="auto"><li>為每位人物尋找一幅色彩豐富、風格相近的古典宗教藝術作品。</li></ol><ol type="1" id="430dff7a-c9eb-8006-8e5f-e9acbf6cfc21" class="numbered-list" start="3" dir="auto"><li>確認圖片授權與來源。</li></ol><ol type="1" id="430dff7a-c9eb-8009-acea-f54a721f3e5a" class="numbered-list" start="4" dir="auto"><li>先完成封面視覺方向與月份頁共用版型。</li></ol><ol type="1" id="430dff7a-c9eb-80a5-9f83-d0121f0a2d79" class="numbered-list" start="5" dir="auto"><li>逐月放入人物畫作、故事、經文、日期與節日。</li></ol><ol type="1" id="430dff7a-c9eb-80cd-8e8e-f7a43c081f36" class="numbered-list" start="6" dir="auto"><li>檢查日期、經文版本、圖片授權及輸出尺寸。</li></ol><ol type="1" id="430dff7a-c9eb-800d-8286-ed73ed950a1a" class="numbered-list" start="7" dir="auto"><li>匯出 13 張 PNG，依規定命名。</li></ol><hr id="430dff7a-c9eb-80e5-8835-f5b41726aeb3" dir="auto"/><h2 id="430dff7a-c9eb-80cf-8cc9-fae2e3f25c43" class="" dir="auto">2. 月曆核心概念與命名</h2><h3 id="430dff7a-c9eb-8038-b2d4-faa75fb2431b" class="" dir="auto">主題概念</h3><p id="430dff7a-c9eb-800f-bc0f-c2f5642d1051" class="" dir="auto"><strong>12 MONTHS, 12 BIBLICAL LIVES</strong></p><p id="430dff7a-c9eb-8061-baa3-eea57f99c4a9" class="" dir="auto">十二個月份，十二段聖經人物的生命故事。</p><p id="430dff7a-c9eb-807b-b6fe-d738379dbd2a" class="" dir="auto">每個月份聚焦一位聖經人物，透過古典藝術作品呈現其生命中的重要事件，並搭配簡短故事、代表經文與一個核心信仰關鍵字。</p><h3 id="430dff7a-c9eb-803d-994c-fa302eec0b7a" class="" dir="auto">封面文字方向</h3><p id="430dff7a-c9eb-80d1-8d87-e0167ea10cfe" class="" dir="auto">目前可採用以下組合：</p><ul id="430dff7a-c9eb-800f-85b9-f5ad524ad22f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主標題：<strong>TWELVE LIVES</strong></li></ul><ul id="430dff7a-c9eb-806d-86c8-ebe2d14a4be0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年份：<strong>2027</strong></li></ul><ul id="430dff7a-c9eb-80e6-9880-c458de10ee88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文副標：<strong>A YEAR OF FAITH</strong></li></ul><ul id="430dff7a-c9eb-80eb-93d0-ef6d1d7cbbd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文小字：<strong>十二段信仰生命</strong></li></ul><ul id="430dff7a-c9eb-80f3-b93b-f1a1dcc522ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">概念輔助文字：<code>12 MONTHS · 12 BIBLICAL FIGURES</code></li></ul><p id="430dff7a-c9eb-80b3-b6a3-df11f9af1f4e" class="" dir="auto">另一個較直接的封面版本是以 <strong>2027 CALENDAR</strong> 為主標，<code>TWELVE LIVES</code> 作為副標。兩種排法都可以，最後依封面構圖決定。</p><h3 id="430dff7a-c9eb-8081-ae63-c3aaa18f974e" class="" dir="auto">核心設計理念</h3><p id="430dff7a-c9eb-8093-b615-f64cadaa14ea" class="" dir="auto">這不是一般制式的教會月曆，而是一件結合：</p><ul id="430dff7a-c9eb-8053-81bc-f00af8034197" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典歐洲宗教藝術</li></ul><ul id="430dff7a-c9eb-8038-b98f-d504c69713c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聖經人物生命故事</li></ul><ul id="430dff7a-c9eb-807a-af09-f626e2d94ab1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代編輯式排版</li></ul><ul id="430dff7a-c9eb-80ea-8f6b-c37e9be70a0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古、低飽和色彩</li></ul><ul id="430dff7a-c9eb-8064-ad53-d14eeaea74d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">博物館藝術圖錄般的質感</li></ul><p id="430dff7a-c9eb-8077-b48f-f1de5ab4b75f" class="" dir="auto">的藝術月曆作品。</p><hr id="430dff7a-c9eb-80e3-a48b-f8828c43a46c" dir="auto"/><h2 id="430dff7a-c9eb-801f-8b0a-e7caa4380b39" class="" dir="auto">3. 十二個月份與聖經人物</h2><p id="430dff7a-c9eb-8077-a243-d6c0abdb80e6" class="" dir="auto">以下為目前整理出的十二位人物、故事、經文與關鍵字。故事文字可作為月份頁初稿，正式排版前再依版面長度微調。</p><h3 id="430dff7a-c9eb-80d9-8a06-c486328522ab" class="" dir="auto">January｜Abraham 亞伯拉罕</h3><p id="430dff7a-c9eb-80d7-8c9a-f4a3529309dc" class="" dir="auto"><strong>故事標題：獻上以撒</strong></p><p id="430dff7a-c9eb-80b0-bd33-e63c4a3b65d3" class="" dir="auto">上帝要亞伯拉罕獻上獨生子以撒。他沒有遲疑，帶著兒子走上摩利亞山；就在最後一刻，上帝阻止了他，並預備了一隻公羊代替以撒。</p><ul id="430dff7a-c9eb-80ee-8db8-e4bad37bd773" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：創世記 22:1–14</li></ul><ul id="430dff7a-c9eb-80e9-99d1-c718b67f4f75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：創世記 22:14</li></ul><ul id="430dff7a-c9eb-8027-8b4a-fcb51a3995fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「在耶和華的山上必有預備。」</li></ul><ul id="430dff7a-c9eb-8038-a747-ee31ac9f5091" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>信心</strong></li></ul><ul id="430dff7a-c9eb-80b0-ad4f-fc32dd290660" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：亞伯拉罕獻以撒、天使阻止亞伯拉罕，或公羊作為代替祭物的場景。</li></ul><h3 id="430dff7a-c9eb-8007-9b9f-ec30dede82c0" class="" dir="auto">February｜Ruth 路得</h3><p id="430dff7a-c9eb-80c8-b9d6-cb15db1a8f78" class="" dir="auto"><strong>故事標題：拾取麥穗</strong></p><p id="430dff7a-c9eb-8071-bfa2-d667db6cb7fc" class="" dir="auto">丈夫去世後，路得仍選擇陪伴婆婆拿俄米回到伯利恆。為了生活，她走進波阿斯的田間拾取麥穗；她的忠誠與善良，讓她在陌生的土地上遇見了恩典。</p><ul id="430dff7a-c9eb-8088-a399-d08e974c6ab3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：路得記 2:1–23</li></ul><ul id="430dff7a-c9eb-8020-8c0c-d291092dbd88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：路得記 1:16</li></ul><ul id="430dff7a-c9eb-80c2-94e9-ce50ff1d1cd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「你往哪裡去，我也往那裡去；你在哪裡住宿，我也在那裡住宿。」</li></ul><ul id="430dff7a-c9eb-80ca-96b0-dd9f92674bd6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>忠誠</strong></li></ul><ul id="430dff7a-c9eb-8050-b296-faeec68e89bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：路得在田間拾取麥穗，或路得與波阿斯相遇。</li></ul><ul id="430dff7a-c9eb-8072-b55d-e07a6531dfa0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意：代表經文路得記 1:16 不在故事經文 2:1–23 的範圍內；若希望代表經文與畫面故事完全對應，可考慮另選路得記第 2 章的經文。</li></ul><h3 id="430dff7a-c9eb-8063-83f8-c6b142403481" class="" dir="auto">March｜Moses 摩西</h3><p id="430dff7a-c9eb-8029-9dc1-eca4897d0c34" class="" dir="auto"><strong>故事標題：紅海分開</strong></p><p id="430dff7a-c9eb-8027-9bff-f2e0bfe46d40" class="" dir="auto">以色列人被困在紅海前，後有埃及軍隊追趕，陷入絕境。摩西照著上帝的吩咐舉起手杖，海水便分開，百姓走過乾地，終於脫離埃及的追捕。</p><ul id="430dff7a-c9eb-8088-a82d-e7c2be135ef8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：出埃及記 14:13–31</li></ul><ul id="430dff7a-c9eb-8040-b3ed-c9969c740343" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：出埃及記 14:13</li></ul><ul id="430dff7a-c9eb-8076-8323-d301f7ec582d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「不要懼怕，只管站住！看耶和華今天向你們所要施行的救恩。」</li></ul><ul id="430dff7a-c9eb-80ae-adb0-db01858912e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>勇敢</strong></li></ul><ul id="430dff7a-c9eb-809d-88d8-cba80d62d11f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：摩西舉杖、紅海分開、以色列人走過海中乾地。</li></ul><h3 id="430dff7a-c9eb-80d1-b908-d7f9086549f0" class="" dir="auto">April｜Mary Magdalene 抹大拉的馬利亞</h3><p id="430dff7a-c9eb-80f8-b831-c983040ef93c" class="" dir="auto"><strong>故事標題：復活的清晨</strong></p><p id="430dff7a-c9eb-8007-87e1-e9a34b59e54a" class="" dir="auto">耶穌被釘十字架後，馬利亞來到墳墓前，卻發現墳墓空了。她在園中遇見復活的耶穌，直到祂呼喚她的名字，她才認出祂，隨後成為最早向門徒傳報復活消息的人之一。</p><ul id="430dff7a-c9eb-8023-aa0a-ddee8ad6751e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：約翰福音 20:11–18</li></ul><ul id="430dff7a-c9eb-80b4-bce6-d511353a624d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：約翰福音 20:18</li></ul><ul id="430dff7a-c9eb-8083-acdf-cca1f31774a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「抹大拉的馬利亞就去告訴門徒說：我已經看見了主。」</li></ul><ul id="430dff7a-c9eb-8028-aa35-ccf69c300dab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>盼望</strong></li></ul><ul id="430dff7a-c9eb-8003-b0bc-fef93ebead00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：復活的耶穌在園中向抹大拉的馬利亞顯現。</li></ul><h3 id="430dff7a-c9eb-8064-ab81-fa322f878875" class="" dir="auto">May｜Mary 馬利亞（耶穌的母親）</h3><p id="430dff7a-c9eb-80ef-a767-e15a2c94bc34" class="" dir="auto"><strong>故事標題：天使報信</strong></p><p id="430dff7a-c9eb-80a5-a0dc-da0828bfd01a" class="" dir="auto">天使加百列向馬利亞顯現，告訴她將懷孕生下耶穌。面對這個難以理解的消息，她仍願意接受上帝的旨意，回答：「我是主的使女，情願照你的話成就在我身上。」</p><ul id="430dff7a-c9eb-80f9-a936-eb3274a95f8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：路加福音 1:26–38</li></ul><ul id="430dff7a-c9eb-80d4-9a7d-d60be76fefa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：路加福音 1:38</li></ul><ul id="430dff7a-c9eb-8006-8827-ecc9524edf8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「我是主的使女，情願照你的話成就在我身上。」</li></ul><ul id="430dff7a-c9eb-80d8-a62f-f32a05d9c5a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>順服</strong></li></ul><ul id="430dff7a-c9eb-80d7-940c-d33a9f107224" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：天使加百列向馬利亞報信（天使報喜／Annunciation）。</li></ul><h3 id="430dff7a-c9eb-80cc-a1b6-f80599c61e9b" class="" dir="auto">June｜David 大衛</h3><p id="430dff7a-c9eb-800d-a727-e1de83a5830d" class="" dir="auto"><strong>故事標題：擊敗歌利亞</strong></p><p id="430dff7a-c9eb-8001-a567-fde42cae1e01" class="" dir="auto">非利士巨人歌利亞向以色列軍隊挑戰，人人都不敢迎戰。年輕的大衛沒有穿戴沉重的盔甲，只帶著甩石機弦和幾顆石子，倚靠上帝的力量擊倒了歌利亞。</p><ul id="430dff7a-c9eb-80dd-bfb0-f219c2a845ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：撒母耳記上 17:32–50</li></ul><ul id="430dff7a-c9eb-802f-b2b0-d234cca9029a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：撒母耳記上 17:47</li></ul><ul id="430dff7a-c9eb-80fe-ae88-ff9157a18259" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「因為爭戰的勝敗全在乎耶和華。」</li></ul><ul id="430dff7a-c9eb-8051-97f3-ef9d6bb2a0cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>倚靠</strong></li></ul><ul id="430dff7a-c9eb-8035-a6fb-f9a1e34bbe92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：大衛與歌利亞對峙、投石擊倒歌利亞，或大衛站在勝利後的場景。</li></ul><h3 id="430dff7a-c9eb-8099-a618-e8753ffb1485" class="" dir="auto">July｜Elijah 以利亞</h3><p id="430dff7a-c9eb-80ca-8a33-e77250af0b04" class="" dir="auto"><strong>故事標題：撒勒法的寡婦</strong></p><p id="430dff7a-c9eb-8067-8f83-d6817f6bc47a" class="" dir="auto">饑荒期間，以利亞遇見一位只剩少量麵粉和油的寡婦。她仍願意先為以利亞預備食物；此後，罈內的麵粉和瓶裡的油始終沒有用盡，經歷了上帝的供應。</p><ul id="430dff7a-c9eb-80b8-ac79-d76180cb3566" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：列王紀上 17:8–16</li></ul><ul id="430dff7a-c9eb-8047-947e-c38a64012c3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：列王紀上 17:14</li></ul><ul id="430dff7a-c9eb-80ba-b66a-c19692818501" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「罈內的麵必不減少，瓶裡的油必不缺短。」</li></ul><ul id="430dff7a-c9eb-80dc-9553-cb99a21b6c02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>供應</strong></li></ul><ul id="430dff7a-c9eb-8040-abd3-f0c4c09a4597" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：以利亞與撒勒法寡婦、麵粉罈與油瓶。</li></ul><h3 id="430dff7a-c9eb-80d1-92b5-c9d94f59c014" class="" dir="auto">August｜Esther 以斯帖</h3><p id="430dff7a-c9eb-8064-87db-fe0364839895" class="" dir="auto"><strong>故事標題：勇敢面見國王</strong></p><p id="430dff7a-c9eb-806c-9c5f-ecc8ecbdf2cd" class="" dir="auto">哈曼計畫消滅猶太人，以斯帖知道自己必須向國王求情，即使未經召見進入王宮可能付出生命代價。她仍決定冒險前往，為自己的民族爭取生存的機會。</p><ul id="430dff7a-c9eb-80e6-ada5-c671f9c4c200" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：以斯帖記 4:13–17、5:1–8</li></ul><ul id="430dff7a-c9eb-8032-a087-f414ab24d533" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：以斯帖記 4:16</li></ul><ul id="430dff7a-c9eb-8076-9821-f043a188295f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「我若死就死吧！」</li></ul><ul id="430dff7a-c9eb-8037-b1e8-d2bb92e9dbda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>勇氣</strong></li></ul><ul id="430dff7a-c9eb-800f-a9e8-e8781a9c4cb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：以斯帖走近王座、向國王求情，或王宮宴席場景。</li></ul><ul id="430dff7a-c9eb-8045-aaca-d14293230463" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫作提醒：若使用 Edward Armitage 的 <em>The Festival of Esther</em>（1865），畫面屬於以斯帖宴席、揭露哈曼陰謀的情節，時間點比「勇敢面見國王」更後面。若選這幅畫，故事標題與內容應調整為「揭露陰謀」或「勇敢揭露哈曼的陰謀」，並考慮搭配以斯帖記 7:1–6。</li></ul><h3 id="430dff7a-c9eb-80b9-aedd-deb36d134a36" class="" dir="auto">September｜Daniel 但以理</h3><p id="430dff7a-c9eb-803f-a955-fe609ba131f5" class="" dir="auto"><strong>故事標題：獅子坑中的信心</strong></p><p id="430dff7a-c9eb-80a7-81a1-cc7e4b5d9e75" class="" dir="auto">國王下令禁止百姓向任何人祈求，但以理仍像往常一樣向上帝禱告。因此，他被丟進獅子坑；然而，上帝差遣使者封住獅子的口，使他毫髮無傷地走出獅子坑。</p><ul id="430dff7a-c9eb-8071-8f05-d9e9e46f141d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：但以理書 6:10–23</li></ul><ul id="430dff7a-c9eb-8077-93f6-e8830e376f9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：但以理書 6:22</li></ul><ul id="430dff7a-c9eb-8081-8e9a-fd258e093a44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「我的神差遣使者，封住獅子的口，叫獅子不傷我。」</li></ul><ul id="430dff7a-c9eb-80e7-8b79-ef7524affc36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>堅定</strong></li></ul><ul id="430dff7a-c9eb-8006-a560-e7856c5e21e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：但以理在獅子坑中禱告，獅子環繞但以理。</li></ul><h3 id="430dff7a-c9eb-808d-acc6-e8e0fa03844b" class="" dir="auto">October｜Peter 彼得</h3><p id="430dff7a-c9eb-8094-8196-fc53508d615f" class="" dir="auto"><strong>故事標題：三次不認主</strong></p><p id="430dff7a-c9eb-801c-b47d-ebc24a0f2cd3" class="" dir="auto">耶穌被捕後，彼得因害怕而三次否認認識祂。雞叫後，他想起耶穌的話，便出去痛哭。耶穌復活後再次尋找彼得，三次問他是否愛祂，重新託付他牧養羊群的使命。</p><ul id="430dff7a-c9eb-8020-9a10-ec397d46e893" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：路加福音 22:54–62、約翰福音 21:15–17</li></ul><ul id="430dff7a-c9eb-8022-9bba-ffbdf437979e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：約翰福音 21:17</li></ul><ul id="430dff7a-c9eb-80e0-8a27-e77bfda125f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「主啊，你是無所不知的；你知道我愛你。」</li></ul><ul id="430dff7a-c9eb-803b-8d30-db8ae62e40bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>赦免</strong></li></ul><ul id="430dff7a-c9eb-8077-a25d-f31c993ac56c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：彼得三次不認主後悔恨、雞鳴場景，或復活的耶穌與彼得對話。</li></ul><ul id="430dff7a-c9eb-8009-a3e8-f0480939725b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注意：故事同時涵蓋彼得跌倒與被重新託付；若想更精準呈現後半段，也可考慮將關鍵字改為「恢復」或「重新託付」。</li></ul><h3 id="430dff7a-c9eb-805f-9844-e51436a2b304" class="" dir="auto">November｜Paul 保羅</h3><p id="430dff7a-c9eb-8092-a3aa-d7d4c35ec12d" class="" dir="auto"><strong>故事標題：大馬士革路上的光</strong></p><p id="430dff7a-c9eb-803c-a2a9-e7667110d130" class="" dir="auto">掃羅原本熱心迫害基督徒，前往大馬士革的途中，突然有一道強光照亮他，復活的耶穌向他顯現。他因此暫時失明，後來接受洗禮，生命徹底改變，成為傳揚福音的重要使徒。</p><ul id="430dff7a-c9eb-80ce-8339-e96a9275cf90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：使徒行傳 9:1–19</li></ul><ul id="430dff7a-c9eb-8048-b254-e33668e01132" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：使徒行傳 9:15</li></ul><ul id="430dff7a-c9eb-8086-815f-fca9368db144" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「他是我所揀選的器皿。」</li></ul><ul id="430dff7a-c9eb-80f6-80fe-d48b3f26220d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>更新</strong></li></ul><ul id="430dff7a-c9eb-806c-a0fa-dae52afe02a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：大馬士革路上的強光、掃羅倒地、耶穌向掃羅顯現。</li></ul><h3 id="430dff7a-c9eb-80b8-82ff-e5befad1ed2a" class="" dir="auto">December｜Jesus Christ 耶穌基督</h3><p id="430dff7a-c9eb-8058-a2ae-e7bec2293cec" class="" dir="auto"><strong>故事標題：空墳墓的清晨</strong></p><p id="430dff7a-c9eb-8053-b089-e506e493ea3f" class="" dir="auto">耶穌被釘十字架後，身體被安放在墳墓中。第三日清晨，婦女們前往墳墓，卻發現石頭已經挪開，墳墓空了。天使告訴她們，耶穌已經復活，死亡不再是故事的終點。</p><ul id="430dff7a-c9eb-8095-98f0-cd49a151e384" class="bulleted-list" dir="auto"><li style="list-style-type:disc">故事經文：路加福音 24:1–8</li></ul><ul id="430dff7a-c9eb-809f-8886-efae35a6a752" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表經文：路加福音 24:6</li></ul><ul id="430dff7a-c9eb-802d-acca-cb9c07cb5ab8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經文摘錄：「他不在這裡，已經復活了。」</li></ul><ul id="430dff7a-c9eb-8039-8791-c740d516bff0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關鍵字：<strong>復活</strong></li></ul><ul id="430dff7a-c9eb-80b0-84a7-cea7fdea1c92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫面方向：空墳墓、天使報告耶穌復活，或復活的基督。</li></ul><hr id="430dff7a-c9eb-8008-884a-d15d4e36592b" dir="auto"/><h2 id="430dff7a-c9eb-809c-8cbc-f049e311ca7a" class="" dir="auto">4. 封面設計方向</h2><h3 id="430dff7a-c9eb-80f9-87cb-dcc260ff32df" class="" dir="auto">封面是否使用耶穌？</h3><p id="430dff7a-c9eb-805c-91f3-e07b4b8980e9" class="" dir="auto">目前較推薦 <strong>耶穌／基督相關畫作</strong>，而不是路得的畫作。</p><p id="430dff7a-c9eb-8009-80c8-f736338223b6" class="" dir="auto">原因：</p><ul id="430dff7a-c9eb-8088-bf61-d081c3099b5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月曆涵蓋十二位聖經人物，封面需要代表整本作品，而非其中一個月份。</li></ul><ul id="430dff7a-c9eb-8099-a807-f8d7a54993c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">耶穌更能呈現整本基督教月曆的信仰核心。</li></ul><ul id="430dff7a-c9eb-8075-abaa-fdbd961aa051" class="bulleted-list" dir="auto"><li style="list-style-type:disc">路得是十二位人物之一，若用她作封面，可能讓人誤以為整本月曆以路得為主題。</li></ul><ul id="430dff7a-c9eb-807c-af34-c2c784628ae4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">耶穌的畫作若有光影與情感張力，適合搭配 <code>TWELVE LIVES</code> 的藝術出版品風格。</li></ul><h3 id="430dff7a-c9eb-8050-bde1-df79404be170" class="" dir="auto">曾討論的封面畫作方向</h3><ol type="1" id="430dff7a-c9eb-8070-92d0-c3b4cd374ee4" class="numbered-list" start="1" dir="auto"><li><strong>William Holman Hunt｜The Light of the World</strong><ul id="430dff7a-c9eb-80d1-9850-e123c5f2ad47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">耶穌手持燈籠站在門前的象徵性畫面。</li></ul><ul id="430dff7a-c9eb-8004-b48d-ed3e99914496" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可傳達光、盼望與呼召。</li></ul><ul id="430dff7a-c9eb-8019-b805-ed9178b56e12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺辨識度高，適合以「光」作為封面意象。</li></ul></li></ol><ol type="1" id="430dff7a-c9eb-80a0-a1ef-d9f977c11706" class="numbered-list" start="2" dir="auto"><li><strong>Rembrandt｜The Return of the Prodigal Son</strong><ul id="430dff7a-c9eb-802b-816f-c992df5e5dfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">浪子回頭的故事，重點在父親的接納、恩典與赦免。</li></ul><ul id="430dff7a-c9eb-80f7-8e8c-e4d25052ae54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有深厚的情感與光影層次。</li></ul><ul id="430dff7a-c9eb-80ec-b6ba-f0665592e16b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嚴格來說是浪子比喻的場景，不是耶穌肖像；但可象徵基督信仰中的恩典。</li></ul></li></ol><ol type="1" id="430dff7a-c9eb-8085-8d24-f8c5cc701967" class="numbered-list" start="3" dir="auto"><li><strong>Carl Heinrich Bloch｜Christ at Gethsemane</strong><ul id="430dff7a-c9eb-802a-ad5e-cc30bf44996e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">耶穌在客西馬尼園禱告。</li></ul><ul id="430dff7a-c9eb-8004-bcc2-f39e5c83a72e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">氣氛沉靜、深刻，適合較莊嚴的封面。</li></ul></li></ol><ol type="1" id="430dff7a-c9eb-8014-97b1-d5671e2e974d" class="numbered-list" start="4" dir="auto"><li><strong>Raphael｜Sistine Madonna</strong><ul id="430dff7a-c9eb-8000-bc75-ea7658f7bca5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聖母與聖嬰的古典構圖。</li></ul><ul id="430dff7a-c9eb-800d-b8d5-fd134972467d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">優雅、柔和，具有經典藝術感。</li></ul></li></ol><ol type="1" id="430dff7a-c9eb-806f-999b-f6f4dde9932a" class="numbered-list" start="5" dir="auto"><li><strong>Botticelli｜Mystic Nativity</strong><ul id="430dff7a-c9eb-80aa-83bd-fc2303b494b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩與象徵性較強。</li></ul><ul id="430dff7a-c9eb-803c-a98c-c61d2c6c4ed1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合偏神祕、詩意的視覺方向。</li></ul></li></ol><h3 id="430dff7a-c9eb-80a2-86e7-cd50c09b731f" class="" dir="auto">封面構圖建議</h3><p id="430dff7a-c9eb-809a-97c2-dc242c76dc17" class="" dir="auto">最推薦的方向：</p><ul id="430dff7a-c9eb-80ec-9d9a-dc48a7e5848d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用一幅完整或局部裁切的古典宗教油畫作為主視覺。</li></ul><ul id="430dff7a-c9eb-809c-80ac-ca66d37f2bc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要把十二幅畫全部拼成封面拼貼，避免太像一般圖文模板。</li></ul><ul id="430dff7a-c9eb-808a-8529-f609615c2be9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白要充足，標題與畫作形成清楚的主從關係。</li></ul><ul id="430dff7a-c9eb-800f-ab70-f7584dd13809" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文標題作為主要視覺，中文只保留小字。</li></ul><ul id="430dff7a-c9eb-805b-9277-e16113212764" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過多十字架、花草、金色裝飾或厚重邊框。</li></ul><h3 id="430dff7a-c9eb-8090-8e52-f8ebbb9f6e12" class="" dir="auto">三種構圖選項</h3><ul id="430dff7a-c9eb-80bf-9a25-f76df4490525" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A｜完整畫作＋留白：</strong> 最經典、最像藝術書封面。</li></ul><ul id="430dff7a-c9eb-80fa-bcf7-e66fc98db9fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>B｜畫作局部裁切：</strong> 更有編輯感與時尚感，適合突出人物表情、手勢或光影。</li></ul><ul id="430dff7a-c9eb-801f-a786-d413b708dfb8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>C｜滿版畫作＋文字覆蓋：</strong> 視覺張力最大，但文字可讀性需要特別注意。</li></ul><hr id="430dff7a-c9eb-80da-b256-e2c4808bbf7b" dir="auto"/><h2 id="430dff7a-c9eb-8071-bc4f-dd57e4055c50" class="" dir="auto">5. 視覺風格與配色</h2><h3 id="430dff7a-c9eb-80a0-b49e-d9dd7505dcbd" class="" dir="auto">整體風格關鍵字</h3><ul id="430dff7a-c9eb-806e-962d-fae0771b5c67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Classical European Religious Art</li></ul><ul id="430dff7a-c9eb-80f7-b564-f3f2e6534e7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Vintage Editorial Design</li></ul><ul id="430dff7a-c9eb-807b-bfc0-d1d42d67ad98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Museum Exhibition Catalogue</li></ul><ul id="430dff7a-c9eb-8085-9278-df3317432b1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Luxury Art Book</li></ul><ul id="430dff7a-c9eb-80d7-91f3-c16a44034996" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Minimalist Layout</li></ul><ul id="430dff7a-c9eb-8035-9c33-ffa2ca16ab81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Timeless and Refined</li></ul><ul id="430dff7a-c9eb-805d-87ab-e8c78333b1cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Warm Paper Texture</li></ul><ul id="430dff7a-c9eb-8013-850b-fc14a681c1bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muted Vintage Palette</li></ul><h3 id="430dff7a-c9eb-8028-9a6b-d8d858dcaeff" class="" dir="auto">主要配色</h3><table id="430dff7a-c9eb-80c8-9f3c-c9b42b5f44a3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="430dff7a-c9eb-8027-b280-f423c1297c55" dir="ltr"><th id="K&gt;xX" class="simple-table-header-color simple-table-header">色彩</th><th id="[ZNS" class="simple-table-header-color simple-table-header">色碼</th><th id="ZjJJ" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="430dff7a-c9eb-80da-9d55-edb730462f24" dir="ltr"><td id="K&gt;xX" class="">暖米白</td><td id="[ZNS" class=""><code>#F2EBDD</code></td><td id="ZjJJ" class="">主要背景</td></tr><tr id="430dff7a-c9eb-800a-9db0-e7cec662a668" dir="ltr"><td id="K&gt;xX" class="">沙色</td><td id="[ZNS" class=""><code>#D8CBB6</code></td><td id="ZjJJ" class="">次要背景、分隔區</td></tr><tr id="430dff7a-c9eb-8000-a46b-c16cfce221a3" dir="ltr"><td id="K&gt;xX" class="">深炭灰</td><td id="[ZNS" class=""><code>#292B2B</code></td><td id="ZjJJ" class="">主要文字</td></tr><tr id="430dff7a-c9eb-8010-b9ca-d08f351c2bea" dir="ltr"><td id="K&gt;xX" class="">酒紅</td><td id="[ZNS" class=""><code>#873F50</code></td><td id="ZjJJ" class="">節日或重點標示</td></tr><tr id="430dff7a-c9eb-807f-9735-da50dcedc01a" dir="ltr"><td id="K&gt;xX" class="">復古金</td><td id="[ZNS" class=""><code>#C5A45D</code></td><td id="ZjJJ" class="">細節、線條、節日標示</td></tr><tr id="430dff7a-c9eb-8066-a8b0-d87ddf0af7f4" dir="ltr"><td id="K&gt;xX" class="">橄欖綠</td><td id="[ZNS" class=""><code>#68765C</code></td><td id="ZjJJ" class="">輔助色</td></tr><tr id="430dff7a-c9eb-80df-98dc-c5617b5242ed" dir="ltr"><td id="K&gt;xX" class="">紫色</td><td id="[ZNS" class=""><code>#815D75</code></td><td id="ZjJJ" class="">輔助色</td></tr><tr id="430dff7a-c9eb-808b-8119-e9bf5e961fff" dir="ltr"><td id="K&gt;xX" class="">灰藍</td><td id="[ZNS" class=""><code>#8298A6</code></td><td id="ZjJJ" class="">輔助色</td></tr></tbody></table><p id="430dff7a-c9eb-80cf-9416-c75e3e1d1213" class="" dir="auto">另一組封面細節色可使用：</p><ul id="430dff7a-c9eb-805d-bdc6-c9124ad3c919" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暖象牙白：<code>#F3EFE5</code></li></ul><ul id="430dff7a-c9eb-806e-bc35-d30ec0fb0418" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深咖啡：<code>#40352F</code></li></ul><ul id="430dff7a-c9eb-80b5-b5fe-c84b3e6b06d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古酒紅：<code>#8A4F4D</code></li></ul><ul id="430dff7a-c9eb-8057-af7e-f7013f00e6fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古金棕：<code>#A58A60</code></li></ul><ul id="430dff7a-c9eb-80d5-8fca-fcea8fc229c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰橄欖綠：<code>#78806B</code></li></ul><h3 id="430dff7a-c9eb-8047-a83e-fc945907274d" class="" dir="auto">字體方向</h3><p id="430dff7a-c9eb-8054-b80f-d731c4ab5d62" class="" dir="auto">英文標題：</p><ul id="430dff7a-c9eb-80ab-8c24-d9903464d0b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bodoni Moda</li></ul><ul id="430dff7a-c9eb-80c9-a54f-fccf119bbd42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cormorant Garamond</li></ul><ul id="430dff7a-c9eb-804c-a366-eaf7a08b99bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Playfair Display</li></ul><p id="430dff7a-c9eb-80a6-b403-c5c87f430598" class="" dir="auto">英文小字：</p><ul id="430dff7a-c9eb-8081-b2e1-c069120019b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Montserrat</li></ul><ul id="430dff7a-c9eb-80e7-b63e-e17ea6142f10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lato</li></ul><p id="430dff7a-c9eb-800f-a53b-ec856b99aa68" class="" dir="auto">中文：</p><ul id="430dff7a-c9eb-80d1-be81-ebe624e8bb31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Noto Serif TC</li></ul><ul id="430dff7a-c9eb-80cf-86d3-e76b7156f341" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Noto Sans TC</li></ul><p id="430dff7a-c9eb-8031-aa4b-c33d6403ad6a" class="" dir="auto">建議以高對比襯線字體呈現英文標題，中文則保持清楚、低調。</p><h3 id="430dff7a-c9eb-80d1-841a-e4b18910fc28" class="" dir="auto">每月頁面的色彩邏輯</h3><p id="430dff7a-c9eb-803d-b29e-c62928efcdac" class="" dir="auto">整體以暖米白、沙色與深炭灰維持一致性；每個月份可依人物故事加入少量不同輔助色，但不要讓十二頁看起來像十二套完全不同的設計。</p><hr id="430dff7a-c9eb-8033-800f-d9866424a09a" dir="auto"/><h2 id="430dff7a-c9eb-807c-b89e-efe2714138a6" class="" dir="auto">6. Canva AI 封面提示詞</h2><p id="430dff7a-c9eb-804e-bd75-d1374c15481f" class="" dir="auto">以下提示詞可直接貼入 Canva AI。建議先讓 AI 產生構圖與視覺方向，再自行修正英文、中文與細節文字，避免 AI 產生錯字。</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="430dff7a-c9eb-80c5-9b04-ec87abde5feb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Design a sophisticated A5 portrait cover for a 2027 Christian art calendar.
+
+MAIN CONCEPT
+TWELVE LIVES — A YEAR OF FAITH
+The calendar explores twelve biblical figures and their stories through classical European religious oil paintings.
+The cover should look like a luxury art book, a museum exhibition catalogue, or an independent editorial publication — NOT a conventional calendar cover, church flyer, or religious promotional design.
+
+VISUAL DIRECTION
+- Classical European oil painting meets contemporary luxury editorial design.
+- Refined, timeless, artistic, intellectual, and understated.
+- Inspired by high-end art book covers and museum publications.
+- Use a warm ivory paper background (#F3EFE5) with subtle natural paper texture.
+- Incorporate muted antique burgundy (#8A4F4D), dark coffee brown (#40352F), and antique gold-brown (#A58A60) as subtle accents.
+
+LAYOUT
+- A5 portrait format.
+- Create a strong editorial composition with generous negative space.
+- Place the main English title &quot;TWELVE LIVES&quot; prominently, using a sophisticated high-contrast serif typeface.
+- Add &quot;2027&quot; as a large but secondary typographic element.
+- Add the subtitle &quot;A YEAR OF FAITH&quot; in small uppercase letters.
+- Chinese text should be very small and secondary: 「十二段信仰生命」.
+- Use elegant typography, precise alignment, delicate thin lines, and subtle editorial details.
+- The composition should feel balanced, intentional, and visually distinctive.
+
+ARTWORK
+Use one carefully selected classical European religious oil painting as the main visual element.
+The painting may be placed as a large central image, an asymmetrical image block, or a sophisticated cropped detail.
+Preserve the original painting&#x27;s painterly texture and historical atmosphere.
+Do not create AI-generated faces, modern illustrations, cartoon characters, or 3D imagery.
+
+TYPOGRAPHY
+- Main title: elegant high-contrast serif, similar to Bodoni, Didot, or Cormorant Garamond.
+- Supporting English text: refined small uppercase typography.
+- Chinese text: minimal and discreet.
+
+PLEASE AVOID
+- Generic calendar templates.
+- Large Chinese titles.
+- Cute illustrations or floral decorations.
+- Excessive crosses, religious symbols, or decorative ornaments.
+- Shiny gold effects, gradients, and heavy borders.
+- Overcrowded layouts.
+- Corporate or commercial advertising aesthetics.
+
+The final result should feel like a collectible classical art publication: elegant, restrained, timeless, and visually memorable.</code></pre><hr id="430dff7a-c9eb-808e-a30a-da3847d383a9" dir="auto"/><h2 id="430dff7a-c9eb-801f-9abc-e6892ec8b6ca" class="" dir="auto">7. 古典宗教藝術作品與圖片版權</h2><h3 id="430dff7a-c9eb-8023-ae1b-f705f2ed6b52" class="" dir="auto">圖片風格的考量</h3><p id="430dff7a-c9eb-8009-b2ba-c38a1a3a6031" class="" dir="auto">目前希望使用<strong>有顏色的古典人物油畫</strong>，讓十二個月份的視覺風格盡量接近。</p><p id="430dff7a-c9eb-80a4-b359-ec212f67b579" class="" dir="auto">曾討論的藝術家方向：</p><ul id="430dff7a-c9eb-808e-9347-e5299f29d056" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Rembrandt（林布蘭）</strong>：光影層次深、情緒濃厚，適合恩典、悔改、信心等主題。</li></ul><ul id="430dff7a-c9eb-80c7-bf83-e433e9e45bce" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Caravaggio（卡拉瓦喬）</strong>：戲劇性光影強，適合重要轉折與人物衝突。</li></ul><ul id="430dff7a-c9eb-8098-abb4-c04464120260" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Peter Paul Rubens（魯本斯）</strong>：色彩豐富、人物動態強。</li></ul><ul id="430dff7a-c9eb-80ac-85a3-ddc7fb872371" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Artemisia Gentileschi（真蒂萊斯基）</strong>：人物表情與戲劇張力鮮明，部分聖經女性題材尤其值得留意。</li></ul><ul id="430dff7a-c9eb-80ac-a6f1-c77154e941c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>James Tissot（詹姆斯・蒂索）</strong>：有大量聖經題材作品，色彩豐富，但作品多為水彩、粉彩等，不全是油畫。</li></ul><ul id="430dff7a-c9eb-803f-b6f1-e47d3f744312" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Gustave Doré（古斯塔夫・多雷）</strong>：聖經插畫非常完整、風格一致，且多為公有領域，但主要是黑白版畫，不符合「彩色油畫」的視覺偏好。</li></ul><h3 id="430dff7a-c9eb-8095-b795-d037ad6d5800" class="" dir="auto">可優先查找的圖片來源</h3><ul id="430dff7a-c9eb-8036-854f-c85c8df30f0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ars Sancta：可尋找公有領域宗教藝術作品。</li></ul><ul id="430dff7a-c9eb-8049-8380-d3bd376cba7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The Metropolitan Museum of Art（大都會藝術博物館）Open Access：留意作品是否標示 CC0。</li></ul><ul id="430dff7a-c9eb-80a7-9e02-cb9788a2bc88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">National Gallery of Art：可查找開放下載的藝術作品。</li></ul><ul id="430dff7a-c9eb-8041-afc9-d88d233fd741" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scripture Visual Resources：可作為聖經視覺素材的查找方向。</li></ul><h3 id="430dff7a-c9eb-8015-8389-ca8ceaf59e70" class="" dir="auto">版權注意事項</h3><p id="430dff7a-c9eb-8056-b3d8-cece5811e038" class="" dir="auto"><strong>非商業、課堂作業用途，不代表可以直接任意使用網路圖片。</strong></p><p id="430dff7a-c9eb-80b3-b83f-cb7e3c758d41" class="" dir="auto">使用前應逐張確認：</p><ol type="1" id="430dff7a-c9eb-80b0-b894-c6100c16d5d2" class="numbered-list" start="1" dir="auto"><li>作品本身是否已進入 Public Domain（公有領域）。</li></ol><ol type="1" id="430dff7a-c9eb-80b2-8254-ddefc37b2813" class="numbered-list" start="2" dir="auto"><li>博物館提供的數位圖片是否標示 Open Access 或 CC0。</li></ol><ol type="1" id="430dff7a-c9eb-806b-8af4-c07ab8c36892" class="numbered-list" start="3" dir="auto"><li>圖片頁面是否有額外使用條款。</li></ol><ol type="1" id="430dff7a-c9eb-80ad-be70-e61daec35c7e" class="numbered-list" start="4" dir="auto"><li>若有要求，是否需要標示作者、作品名稱、年代、收藏機構、圖片來源與授權方式。</li></ol><ol type="1" id="430dff7a-c9eb-80a7-89a4-d08f5c0c661e" class="numbered-list" start="5" dir="auto"><li>裁切、調色或其他修改是否符合該圖片的授權條款。</li></ol><p id="430dff7a-c9eb-80be-b4b7-c1226e4a889a" class="" dir="auto">建議在 Notion 另建圖片資料表，至少記錄：</p><table id="430dff7a-c9eb-8021-9aed-c538037c4dde" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="430dff7a-c9eb-8057-88c7-f365cedab1c9" dir="ltr"><th id="myr{" class="simple-table-header-color simple-table-header">月份</th><th id="q&gt;_L" class="simple-table-header-color simple-table-header">人物</th><th id="~WB=" class="simple-table-header-color simple-table-header">畫作名稱</th><th id="wl_H" class="simple-table-header-color simple-table-header">藝術家</th><th id="RrJl" class="simple-table-header-color simple-table-header">年代</th><th id="yrLd" class="simple-table-header-color simple-table-header">圖片來源</th><th id="Zu=M" class="simple-table-header-color simple-table-header">授權狀態</th><th id="`{k;" class="simple-table-header-color simple-table-header">是否已下載</th></tr></thead><tbody><tr id="430dff7a-c9eb-80a7-8dd6-e2232f56b1b5" dir="ltr"><td id="myr{" class="">1 月</td><td id="q&gt;_L" class="">Abraham</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-809b-b0eb-fb2debc4918a" dir="ltr"><td id="myr{" class="">2 月</td><td id="q&gt;_L" class="">Ruth</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-80ac-ba3c-e1c29f26860c" dir="ltr"><td id="myr{" class="">3 月</td><td id="q&gt;_L" class="">Moses</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-80bb-acff-f2ad74458dd2" dir="ltr"><td id="myr{" class="">4 月</td><td id="q&gt;_L" class="">Mary Magdalene</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-808f-8eb8-c0159d6ccaa7" dir="ltr"><td id="myr{" class="">5 月</td><td id="q&gt;_L" class="">Mary</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-80ad-a74f-e5e655dad132" dir="ltr"><td id="myr{" class="">6 月</td><td id="q&gt;_L" class="">David</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-80fb-8069-cd951af01aea" dir="ltr"><td id="myr{" class="">7 月</td><td id="q&gt;_L" class="">Elijah</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-8075-8b27-fe0ce57bd3ed" dir="ltr"><td id="myr{" class="">8 月</td><td id="q&gt;_L" class="">Esther</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-80dd-b882-eda71919041c" dir="ltr"><td id="myr{" class="">9 月</td><td id="q&gt;_L" class="">Daniel</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-80f2-93a3-d50aec4e1f37" dir="ltr"><td id="myr{" class="">10 月</td><td id="q&gt;_L" class="">Peter</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-809d-bc21-d27aa021fc19" dir="ltr"><td id="myr{" class="">11 月</td><td id="q&gt;_L" class="">Paul</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr><tr id="430dff7a-c9eb-8008-b95a-c745afe09bea" dir="ltr"><td id="myr{" class="">12 月</td><td id="q&gt;_L" class="">Jesus Christ</td><td id="~WB=" class=""></td><td id="wl_H" class=""></td><td id="RrJl" class=""></td><td id="yrLd" class=""></td><td id="Zu=M" class="">待確認</td><td id="`{k;" class="">☐</td></tr></tbody></table><hr id="430dff7a-c9eb-80c0-9b47-f90f58f82bd6" dir="auto"/><h2 id="430dff7a-c9eb-8011-bd71-c39cce6a5a68" class="" dir="auto">8. 2027 台灣節日與基督教節期</h2><p id="430dff7a-c9eb-8015-8874-ce8d73a82d99" class="" dir="auto">以下整理先前討論過、適合評估是否放入月曆的節日。<strong>這是設計用的初步清單，不是已完成官方核定的政府行事曆。</strong> 正式輸出前，請再核對 2027 年行政院人事行政總處行事曆，以及所屬教會／宗派的節期安排。</p><h3 id="430dff7a-c9eb-808a-9894-c2626dac77ed" class="" dir="auto">台灣節日與民俗節日（日期初稿）</h3><table id="430dff7a-c9eb-8046-a05a-e6baffa08310" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="430dff7a-c9eb-80b3-bbd6-e4fd87db3e42" dir="ltr"><th id="JlJH" class="simple-table-header-color simple-table-header">日期</th><th id="Ifen" class="simple-table-header-color simple-table-header">節日</th></tr></thead><tbody><tr id="430dff7a-c9eb-80be-a4c0-db5d54886483" dir="ltr"><td id="JlJH" class="">1/1</td><td id="Ifen" class="">元旦／開國紀念日</td></tr><tr id="430dff7a-c9eb-80d8-b728-efb231a30edb" dir="ltr"><td id="JlJH" class="">2/5</td><td id="Ifen" class="">除夕（農曆新年前夕；日期需再核對官方曆表）</td></tr><tr id="430dff7a-c9eb-80d7-a37a-d067624efa0f" dir="ltr"><td id="JlJH" class="">2/6</td><td id="Ifen" class="">農曆春節／初一（日期需再核對官方曆表）</td></tr><tr id="430dff7a-c9eb-8006-8381-ef8d553d1384" dir="ltr"><td id="JlJH" class="">2/20</td><td id="Ifen" class="">元宵節</td></tr><tr id="430dff7a-c9eb-80e3-a58f-db37c0bfb90a" dir="ltr"><td id="JlJH" class="">2/28</td><td id="Ifen" class="">和平紀念日</td></tr><tr id="430dff7a-c9eb-80f8-b495-e1a6049ad438" dir="ltr"><td id="JlJH" class="">4/4</td><td id="Ifen" class="">兒童節</td></tr><tr id="430dff7a-c9eb-803a-a178-e4f71f8fff83" dir="ltr"><td id="JlJH" class="">4/5</td><td id="Ifen" class="">清明節</td></tr><tr id="430dff7a-c9eb-8080-aa36-e877729ec0b0" dir="ltr"><td id="JlJH" class="">5/1</td><td id="Ifen" class="">勞動節</td></tr><tr id="430dff7a-c9eb-80f4-8891-ccc9527b6100" dir="ltr"><td id="JlJH" class="">5/9</td><td id="Ifen" class="">台灣母親節</td></tr><tr id="430dff7a-c9eb-8091-905b-e493e1c0cc3a" dir="ltr"><td id="JlJH" class="">6/9</td><td id="Ifen" class="">端午節</td></tr><tr id="430dff7a-c9eb-8002-9161-cf69dfc96abc" dir="ltr"><td id="JlJH" class="">8/8</td><td id="Ifen" class="">台灣父親節</td></tr><tr id="430dff7a-c9eb-806b-a1cd-e2b4c61bc02f" dir="ltr"><td id="JlJH" class="">8/16</td><td id="Ifen" class="">中元節</td></tr><tr id="430dff7a-c9eb-808f-a981-cb7e396dbf05" dir="ltr"><td id="JlJH" class="">9/15</td><td id="Ifen" class="">中秋節</td></tr><tr id="430dff7a-c9eb-803a-9820-e5ac1a268ce4" dir="ltr"><td id="JlJH" class="">9/28</td><td id="Ifen" class="">教師節／孔子誕辰紀念日</td></tr><tr id="430dff7a-c9eb-8073-9ec3-e2b504761211" dir="ltr"><td id="JlJH" class="">10/8</td><td id="Ifen" class="">重陽節</td></tr><tr id="430dff7a-c9eb-80e1-a334-ff843edc0736" dir="ltr"><td id="JlJH" class="">10/10</td><td id="Ifen" class="">國慶日</td></tr><tr id="430dff7a-c9eb-8046-be81-c4597ddad75f" dir="ltr"><td id="JlJH" class="">10/25</td><td id="Ifen" class="">台灣光復節／古寧頭大捷紀念日（節日名稱與放假規定請核對當年度法規）</td></tr><tr id="430dff7a-c9eb-80ad-9e8a-c3991031a1c0" dir="ltr"><td id="JlJH" class="">12/25</td><td id="Ifen" class="">行憲紀念日</td></tr></tbody></table><h3 id="430dff7a-c9eb-801e-9c7f-f0abc4d6b5d4" class="" dir="auto">國際節日（可選擇性放入）</h3><table id="430dff7a-c9eb-8058-b13b-f25cb061254e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="430dff7a-c9eb-80d1-91ec-f1071e3d388d" dir="ltr"><th id="@tfE" class="simple-table-header-color simple-table-header">日期</th><th id="g;W|" class="simple-table-header-color simple-table-header">節日</th></tr></thead><tbody><tr id="430dff7a-c9eb-80e1-aeb4-ce7e4b1c16b4" dir="ltr"><td id="@tfE" class="">2/14</td><td id="g;W|" class="">情人節</td></tr><tr id="430dff7a-c9eb-8011-a32d-c28ec546f3b7" dir="ltr"><td id="@tfE" class="">3/8</td><td id="g;W|" class="">國際婦女節</td></tr><tr id="430dff7a-c9eb-8005-b773-ef20a8701157" dir="ltr"><td id="@tfE" class="">6/20</td><td id="g;W|" class="">國際父親節（部分國家採用；台灣父親節為 8/8）</td></tr><tr id="430dff7a-c9eb-805b-a1ef-fa6a5cac5041" dir="ltr"><td id="@tfE" class="">10/31</td><td id="g;W|" class="">Halloween 萬聖節</td></tr></tbody></table><h3 id="430dff7a-c9eb-80e7-805c-d9b5097bfce9" class="" dir="auto">2027 基督教節期（日期初稿）</h3><table id="430dff7a-c9eb-8012-bdd2-f4f369407299" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="430dff7a-c9eb-8083-b82d-c017ce2cb6ce" dir="ltr"><th id="][N~" class="simple-table-header-color simple-table-header">日期</th><th id="vgV;" class="simple-table-header-color simple-table-header">節期</th></tr></thead><tbody><tr id="430dff7a-c9eb-80bd-85cb-d19d0f8a1902" dir="ltr"><td id="][N~" class="">1/6</td><td id="vgV;" class="">顯現節（Epiphany）</td></tr><tr id="430dff7a-c9eb-8039-9dba-e6f2731579da" dir="ltr"><td id="][N~" class="">1/10</td><td id="vgV;" class="">主受洗日（Baptism of the Lord）</td></tr><tr id="430dff7a-c9eb-801d-87b1-cb732a2bbcca" dir="ltr"><td id="][N~" class="">2/10</td><td id="vgV;" class="">聖灰星期三（Ash Wednesday）</td></tr><tr id="430dff7a-c9eb-807b-9ab2-d397f6530eb7" dir="ltr"><td id="][N~" class="">2/14</td><td id="vgV;" class="">大齋節第一主日（First Sunday in Lent）</td></tr><tr id="430dff7a-c9eb-80e7-8ca0-ff9f05cd5ba9" dir="ltr"><td id="][N~" class="">3/21</td><td id="vgV;" class="">棕枝主日（Palm Sunday）</td></tr><tr id="430dff7a-c9eb-80a2-b7d1-c8a7cc2c0ccc" dir="ltr"><td id="][N~" class="">3/25</td><td id="vgV;" class="">濯足節／聖週四（Maundy Thursday）</td></tr><tr id="430dff7a-c9eb-80f2-9d40-d83ee8c4437f" dir="ltr"><td id="][N~" class="">3/26</td><td id="vgV;" class="">受難日／聖週五（Good Friday）</td></tr><tr id="430dff7a-c9eb-800b-b728-f0137a6af783" dir="ltr"><td id="][N~" class="">3/27</td><td id="vgV;" class="">聖週六（Holy Saturday）</td></tr><tr id="430dff7a-c9eb-801c-9cf1-c831aef7be7e" dir="ltr"><td id="][N~" class="">3/28</td><td id="vgV;" class="">復活節（Easter Sunday）</td></tr><tr id="430dff7a-c9eb-8033-a1cf-c24d40d47f75" dir="ltr"><td id="][N~" class="">5/6</td><td id="vgV;" class="">耶穌升天節（Ascension Day）</td></tr><tr id="430dff7a-c9eb-80b1-ac85-d79fdef41718" dir="ltr"><td id="][N~" class="">5/16</td><td id="vgV;" class="">聖靈降臨節（Pentecost）</td></tr><tr id="430dff7a-c9eb-80bd-94ca-d5dea489b740" dir="ltr"><td id="][N~" class="">5/23</td><td id="vgV;" class="">三一主日（Trinity Sunday）</td></tr><tr id="430dff7a-c9eb-807b-8136-e3340ac71853" dir="ltr"><td id="][N~" class="">10/31</td><td id="vgV;" class="">宗教改革紀念日（Reformation Day）</td></tr><tr id="430dff7a-c9eb-80a6-bbee-e707d7c77cd1" dir="ltr"><td id="][N~" class="">11/1</td><td id="vgV;" class="">諸聖節（All Saints’ Day；部分傳統重視）</td></tr><tr id="430dff7a-c9eb-8010-876a-dea4a0ebf0df" dir="ltr"><td id="][N~" class="">11/21</td><td id="vgV;" class="">基督君王主日（Christ the King；部分教會年曆採用）</td></tr><tr id="430dff7a-c9eb-80e6-b4b4-fd21b29de2ac" dir="ltr"><td id="][N~" class="">11/28</td><td id="vgV;" class="">將臨期第一主日（First Sunday of Advent）</td></tr><tr id="430dff7a-c9eb-8001-a6b8-db7f53a7d974" dir="ltr"><td id="][N~" class="">12/25</td><td id="vgV;" class="">聖誕節（Christmas）</td></tr></tbody></table><blockquote id="430dff7a-c9eb-80a8-91d5-e8dd71edc3b1" class="" dir="auto">備註：不同教會傳統對節期的重視程度與名稱可能不同。若月曆以新教／基督教通用方向為主，可優先保留聖灰星期三、棕枝主日、受難日、復活節、聖靈降臨節、將臨期與聖誕節；其他節期視版面取捨。</blockquote><h3 id="430dff7a-c9eb-8074-b24e-d13b168feeab" class="" dir="auto">節日標示方式建議</h3><ul id="430dff7a-c9eb-8021-9dbc-cf39830948d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一般台灣節日：深灰或一般文字。</li></ul><ul id="430dff7a-c9eb-80ef-a58c-dcd53c472cac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">基督教重要節期：酒紅或古金色標示。</li></ul><ul id="430dff7a-c9eb-80a7-872c-fdaf64aacaac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">母親節、父親節：可搭配當月人物故事或經文設計。</li></ul><ul id="430dff7a-c9eb-80e0-938f-cb9988bec527" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不必把所有節日都放進去，避免月曆日期區過度擁擠。</li></ul><hr id="430dff7a-c9eb-80a7-9993-dc76e0ca58f3" dir="auto"/><h2 id="430dff7a-c9eb-80fe-b81e-c6daefa20fab" class="" dir="auto">9. 月份頁版面建議</h2><p id="430dff7a-c9eb-80b4-809b-d4ffc0a99c8c" class="" dir="auto">每個月份可固定使用以下資訊層級：</p><ol type="1" id="430dff7a-c9eb-8012-876a-c621bdec896b" class="numbered-list" start="1" dir="auto"><li><strong>月份與英文月份名稱</strong>：例如 <code>JANUARY 2027</code></li></ol><ol type="1" id="430dff7a-c9eb-805e-8256-e62383fc1d17" class="numbered-list" start="2" dir="auto"><li><strong>人物英文名與中文名</strong>：例如 <code>ABRAHAM｜亞伯拉罕</code></li></ol><ol type="1" id="430dff7a-c9eb-8030-8dcd-d24422a8ae51" class="numbered-list" start="3" dir="auto"><li><strong>故事標題</strong>：例如「獻上以撒」</li></ol><ol type="1" id="430dff7a-c9eb-809c-b368-dad5dcddbc3d" class="numbered-list" start="4" dir="auto"><li><strong>古典藝術作品</strong>：作為主要視覺</li></ol><ol type="1" id="430dff7a-c9eb-804f-8374-fc7fe9c63a00" class="numbered-list" start="5" dir="auto"><li><strong>故事簡介</strong>：控制在一小段，避免文字壓過畫作</li></ol><ol type="1" id="430dff7a-c9eb-807a-bf79-cc53fb25a2c0" class="numbered-list" start="6" dir="auto"><li><strong>代表經文</strong>：一節為主，附上章節出處</li></ol><ol type="1" id="430dff7a-c9eb-805c-b46d-ff0bca862b99" class="numbered-list" start="7" dir="auto"><li><strong>核心關鍵字</strong>：例如 <code>FAITH｜信心</code></li></ol><ol type="1" id="430dff7a-c9eb-8088-8936-ca090b30b2f9" class="numbered-list" start="8" dir="auto"><li><strong>月曆日期表</strong>：清楚、易讀，節日以小字或色彩標示</li></ol><h3 id="430dff7a-c9eb-8009-8b41-e31c40c9a7be" class="" dir="auto">版面原則</h3><ul id="430dff7a-c9eb-8018-a60e-d077478e2478" class="bulleted-list" dir="auto"><li style="list-style-type:disc">十二個月份維持相同的字體、欄位邏輯與日期表格式。</li></ul><ul id="430dff7a-c9eb-801b-be37-e9d1f36b8e4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每月可有不同的主視覺色彩，但整體色調要統一。</li></ul><ul id="430dff7a-c9eb-802e-84fd-ec675a7314e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">畫作應是每頁的視覺主角，故事與經文作為輔助。</li></ul><ul id="430dff7a-c9eb-8071-a891-dd2ad805af3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要把故事文字寫得太長，保留足夠留白。</li></ul><ul id="430dff7a-c9eb-806c-a2b2-f36504eb52b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期表必須優先確保可讀性。</li></ul><hr id="430dff7a-c9eb-8047-9a02-c819aa6febe2" dir="auto"/><h2 id="430dff7a-c9eb-807a-bfd8-dba5e97d9f44" class="" dir="auto">10. 待辦事項與尚未定案</h2><h3 id="430dff7a-c9eb-8054-a46b-e92e2b55e31d" class="" dir="auto">主題與內容</h3><ul id="430dff7a-c9eb-80c8-8689-d3349f3708e9" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">最終確定封面主標使用 <code>TWELVE LIVES</code> 或 <code>2027 CALENDAR</code></span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-80e1-af23-c4376b77ec55" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確定封面使用哪一幅基督相關畫作</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8063-b061-e433ab85e617" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確定十二位人物各自的最終畫作</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8046-9c6b-ee85aff0fbf2" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確認以斯帖月份的畫作與故事情節是否一致</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8083-addf-fe546b477936" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確認路得的代表經文是否改用路得記第 2 章</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-807c-a9d9-c5b8fd9401e0" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確認彼得月份的關鍵字要用「赦免」或「恢復／重新託付」</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-80e1-a62a-dbdaeca4da2c" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">統一所有經文使用的中文聖經譯本，逐字核對經文</span><div class="indented"></div></li></ul><h3 id="430dff7a-c9eb-8090-978a-e1b177e2ddde" class="" dir="auto">圖片與版權</h3><ul id="430dff7a-c9eb-8058-b60b-d432ae2a7519" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">每幅畫確認作者、作品名、年代</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-80a1-9ab7-df1b3ae0d699" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確認每張圖片的 Public Domain／CC0／Open Access 狀態</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8048-a2d0-d188d6083f83" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">記錄圖片來源與授權資訊</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-80a2-aa64-ff9b006f2e5e" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確認是否需要在作品中加上圖片來源註記</span><div class="indented"></div></li></ul><h3 id="430dff7a-c9eb-80b2-b983-ed9fcab2a969" class="" dir="auto">月曆與輸出</h3><ul id="430dff7a-c9eb-8019-bca8-da9420aea641" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">核對 2027 台灣政府行事曆與補假日期</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8091-865b-c120a5513175" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">核對 2027 教會節期日期</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-807c-b052-c1a3d758f3ea" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">核對每個月份的星期排列與日期</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8093-b4ac-fe493da26398" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">確認 A5 版面與輸出解析度</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-80d6-89aa-c0ff5c1a8be0" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">匯出 13 張 PNG</span><div class="indented"></div></li></ul><ul id="430dff7a-c9eb-8033-992c-d44bd3539b27" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">檢查檔名是否符合規定</span><div class="indented"></div></li></ul><hr id="430dff7a-c9eb-8036-8d5e-c22b06907ccb" dir="auto"/><h2 id="430dff7a-c9eb-804c-85af-e0aa43e569ce" class="" dir="auto">11.心得</h2><p id="430dff7a-c9eb-8026-9fdc-c1d297c7be68" class="" dir="auto">這次的月曆設計，我選擇以聖經人物與信仰故事作為主題，希望透過一整年的十二個月份，呈現不同人物所經歷的生命故事，以及他們在信仰中展現的特質。</p><p id="430dff7a-c9eb-80db-935c-edbbf90c35ac" class="" dir="auto">在製作過程中，我花了不少時間挑選適合的人物與故事，也思考如何讓每個月份不只是單純的日期排列，而是能夠透過人物、經文與關鍵字，傳達不同的信仰意義。例如亞伯拉罕所代表的信心、路得的忠誠，以及以斯帖展現的勇氣。這讓我重新認識許多熟悉的聖經故事，也發現每個人物的經歷都能帶給人不同的啟發。</p><p id="430dff7a-c9eb-806d-9d88-d8cb6b3ba546" class="" dir="auto">視覺設計方面，我希望作品能跳脫一般宗教月曆較為制式的呈現方式，因此選擇以歐洲古典宗教油畫作為主要視覺素材，搭配復古、柔和的色彩與簡約的編排，營造具有藝術感與質感的氛圍。我也特別重視十二個月份之間的整體一致性，希望每一頁都有自己的故事與特色，同時又能維持完整的視覺風格。</p><p id="430dff7a-c9eb-8050-948f-ee40c175234a" class="" dir="auto">這次製作讓我體會到，設計不只是將文字與圖片排列得美觀，更重要的是如何透過視覺傳達內容背後的意義。從主題發想、資料蒐集、經文挑選到版面設計，每個環節都需要反覆思考與調整。最後，我希望這本月曆不只是記錄日期的工具，也能成為提醒自己在日常生活中保持信心、盼望與感恩的一份作品。</p><hr id="430dff7a-c9eb-8003-bad9-f940c36e42ce" dir="auto"/><h2 id="430dff7a-c9eb-807a-8cc2-d03b8a038a75" class="" dir="auto">12.對話連結：</h2><p id="430dff7a-c9eb-809a-8c9b-fcf7b1a7a232" class="" dir="auto">一、<a href="https://chatgpt.com/share/6b17f4b8-377c-83ec-905f-a9f91d3cb143">https://chatgpt.com/share/6b17f4b8-377c-83ec-905f-a9f91d3cb143</a></p><p id="430dff7a-c9eb-8092-95e7-db8d98da8795" class="" dir="auto">二、<a href="https://chatgpt.com/share/6b17f4f8-2484-83ec-8ebb-4fb375743759">https://chatgpt.com/share/6b17f4f8-2484-83ec-8ebb-4fb375743759</a></p><p id="430dff7a-c9eb-8025-8f00-d68ec36d62ad" class="" dir="auto">三、<a href="https://chatgpt.com/share/6b17f506-b2bc-83ee-abaa-2e47fa35febc">https://chatgpt.com/share/6b17f506-b2bc-83ee-abaa-2e47fa35febc</a></p><hr id="430dff7a-c9eb-80f1-b5f9-fc38fa40828f" dir="auto"/><h2 id="430dff7a-c9eb-8074-b86b-cbbcccad8b08" class="" dir="auto">13.圖卡整理</h2><figure id="430dff7a-c9eb-8076-8a00-db5362fc38f1" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/2027%E4%BF%A1%E4%BB%B0%E7%94%9F%E5%91%BD%E6%9C%88%E6%9B%86%E8%A8%AD%E8%A8%88%E6%8F%90%E6%A1%88.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/2027%E4%BF%A1%E4%BB%B0%E7%94%9F%E5%91%BD%E6%9C%88%E6%9B%86%E8%A8%AD%E8%A8%88%E6%8F%90%E6%A1%88.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/2027%E4%BF%A1%E4%BB%B0%E7%94%9F%E5%91%BD%E6%9C%88%E6%9B%86%E8%A8%AD%E8%A8%88%E6%8F%90%E6%A1%88.png"/></a></figure><hr id="430dff7a-c9eb-80f5-ab98-fa2f7577bc9b" dir="auto"/><h2 id="430dff7a-c9eb-8019-96c5-d46afb3f1987" class="" dir="auto">14.作品呈現</h2><figure id="430dff7a-c9eb-802c-9fb7-e0a65f85150c" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal00.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal00.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal00.png"/></a></figure><figure id="430dff7a-c9eb-8081-b1d8-dbc9a7ed65fc" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal12.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal12.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal12.png"/></a></figure><figure id="430dff7a-c9eb-804a-9958-ecf201f72057" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal02.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal02.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal02.png"/></a></figure><figure id="430dff7a-c9eb-8059-b5fc-d21a3defd543" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal03.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal03.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal03.png"/></a></figure><figure id="430dff7a-c9eb-8022-854f-caca9cc7056c" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal04.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal04.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal04.png"/></a></figure><figure id="430dff7a-c9eb-80f6-b269-eee5546927cf" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal05.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal05.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal05.png"/></a></figure><figure id="430dff7a-c9eb-8057-9b6e-e2f06d8ab149" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal06.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal06.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal06.png"/></a></figure><figure id="430dff7a-c9eb-8077-9986-d5de3d6f1715" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal07.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal07.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal07.png"/></a></figure><figure id="430dff7a-c9eb-8036-9daa-f985fd146bd2" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal08.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal08.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal08.png"/></a></figure><figure id="430dff7a-c9eb-80f4-bd32-fc2d627aff7c" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal09.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal09.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal09.png"/></a></figure><p id="430dff7a-c9eb-80d7-afb2-da9484e5c143" class="" dir="auto">
+</p><figure id="430dff7a-c9eb-80dc-8146-db260914acad" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal10.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal10.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal10.png"/></a></figure><figure id="430dff7a-c9eb-808f-86aa-da696cb91e96" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal11.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal11.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal11.png"/></a></figure><figure id="430dff7a-c9eb-8082-92a9-c500d854d9ca" class="image" data-notion-image="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal12%201.png" dir="ltr"><a href="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal12%201.png"><img style="width:703.984375px" src="2027%20%E5%9F%BA%E7%9D%A3%E6%95%99%E4%BA%BA%E7%89%A9%E8%97%9D%E8%A1%93%E6%9C%88%E6%9B%86%EF%BD%9C%E4%BC%81%E5%8A%83%E6%95%B4%E7%90%86/%E6%B9%9B%E5%92%8C%E8%8F%AF_113204010_cal12%201.png"/></a></figure><p id="430dff7a-c9eb-805b-bfa4-eb04fa49991a" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
