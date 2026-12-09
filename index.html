@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -9,13 +10,183 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Works section styles -->
+  <style>
+    .works-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin: 55px 0 35px;
+    }
+
+    .works-intro h2 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .works-intro h2 em {
+      color: #a77e75;
+      font-weight: 400;
+    }
+
+    .works-intro p {
+      max-width: 330px;
+      margin: 0 0 5px;
+    }
+
+    .work-card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      text-decoration: none;
+      color: #292725;
+      border-top: 1px solid rgba(41, 39, 37, 0.2);
+      border-bottom: 1px solid rgba(41, 39, 37, 0.2);
+      padding: 24px 0;
+      gap: 45px;
+      transition: opacity 0.3s ease;
+    }
+
+    .work-card:hover {
+      opacity: 0.78;
+    }
+
+    .work-cover {
+      min-height: 330px;
+      padding: 28px;
+      background: #ece5db;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-cover::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(167, 126, 117, 0.35);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .work-cover::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(167, 126, 117, 0.35);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .work-cover-label,
+    .work-cover-footer {
+      position: relative;
+      z-index: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #81786f;
+    }
+
+    .work-cover-logo {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.7rem, 6vw, 5rem);
+      color: #a77e75;
+      letter-spacing: -0.06em;
+    }
+
+    .work-card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .work-category {
+      display: block;
+      margin-bottom: 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: #a77e75;
+    }
+
+    .work-card-info h3 {
+      font-family: 'Playfair Display', 'Noto Sans TC', serif;
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 400;
+      line-height: 1.5;
+      margin: 0 0 15px;
+    }
+
+    .work-card-info p {
+      color: #81786f;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 380px;
+      margin: 0;
+    }
+
+    .work-arrow {
+      flex-shrink: 0;
+      font-size: 28px;
+      color: #a77e75;
+      transition: transform 0.3s ease;
+    }
+
+    .work-card:hover .work-arrow {
+      transform: translate(5px, -5px);
+    }
+
+    @media (max-width: 700px) {
+      .works-intro {
+        display: block;
+        margin-top: 35px;
+      }
+
+      .works-intro p {
+        margin-top: 20px;
+      }
+
+      .work-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .work-cover {
+        min-height: 250px;
+      }
+
+      .work-card-info {
+        padding: 15px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <a class="brand" href="#top">CH<span>.</span></a>
     <nav aria-label="主選單">
       <a href="#about">ABOUT</a>
       <a href="#interests">INTERESTS</a>
+      <a href="#works">WORKS</a>
       <a href="#contact">CONTACT</a>
     </nav>
     <span class="header-note">PERSONAL JOURNAL · 2026</span>
@@ -96,9 +267,40 @@
       </div>
     </section>
 
+    <!-- 新增：作品區 -->
+    <section class="works section-shell" id="works">
+      <div class="section-heading">
+        <span class="section-number">04 / WORKS</span>
+        <span class="heading-rule"></span>
+        <span class="section-side">SELECTED PROJECTS</span>
+      </div>
+
+      <div class="works-intro">
+        <h2>Ideas into<br><em>visual stories.</em></h2>
+        <p class="body-copy">課堂作業與個人創作，記錄每一次觀察、思考與實踐。</p>
+      </div>
+
+      <a class="work-card" href="work1.html">
+        <div class="work-cover">
+          <span class="work-cover-label">01 / BRAND IDENTITY STUDY</span>
+          <div class="work-cover-logo">Ab・de・F</div>
+          <span class="work-cover-footer">JAPANESE LOGO DESIGN RESEARCH</span>
+        </div>
+
+        <div class="work-card-info">
+          <div>
+            <span class="work-category">VISUAL RESEARCH · 2026</span>
+            <h3>《日本好LOGO研究室》<br>深度案例分析</h3>
+            <p>以日本炸蝦專門店 Ab・de・F 為案例，探索品牌標誌背後的視覺邏輯、幾何設計與符號轉化。</p>
+          </div>
+          <span class="work-arrow">↗</span>
+        </div>
+      </a>
+    </section>
+
     <section class="contact section-shell" id="contact">
       <div class="section-heading">
-        <span class="section-number">04 / CONTACT</span>
+        <span class="section-number">05 / CONTACT</span>
         <span class="heading-rule"></span>
         <span class="section-side">A NOTE TO SAY HELLO</span>
       </div>
@@ -116,6 +318,7 @@
     <span>CH. / PERSONAL JOURNAL</span>
     <span>MADE WITH CURIOSITY & CARE</span>
   </footer>
+
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -125,7 +328,10 @@
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.about-grid, .interest-card, .contact-content').forEach(el => {
+
+    document.querySelectorAll(
+      '.about-grid, .interest-card, .work-card, .contact-content'
+    ).forEach(el => {
       el.classList.add('reveal');
       observer.observe(el);
     });
