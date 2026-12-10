@@ -509,50 +509,6 @@
     </figure>
 
   </div>
-
-</section>
-    <section class="contact section-shell" id="contact">
-      <div class="section-heading">
-        <span class="section-number">05 / CONTACT</span>
-        <span class="heading-rule"></span>
-        <span class="section-side">A NOTE TO SAY HELLO</span>
-      </div>
-      <div class="contact-content">
-        <p class="eyebrow">THANK YOU FOR STOPPING BY</p>
-        <h2>Let's keep in<br><em>touch.</em></h2>
-        <p class="body-copy">謝謝你來到我的小小角落。期待未來有更多交流與新的可能。</p>
-        <a class="text-link" href="#top">BACK TO TOP <span>↑</span></a>
-      </div>
-      <div class="contact-signature">Christa Chan<span>© 2026</span></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>CH. / PERSONAL JOURNAL</span>
-    <span>MADE WITH CURIOSITY & CARE</span>
-  </footer>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(
-      '.about-grid, .interest-card, .work-card, .contact-content'
-    ).forEach(el => {
-      el.classList.add('reveal');
-      observer.observe(el);
-    });
-  </script>
-</body>
-</html>
-
-
 <!-- ACTIVITY CALENDAR -->
 <section class="calendar-section section-shell" id="calendar">
   <div class="calendar-intro">
@@ -640,3 +596,46 @@
 
   </div>
 </section>
+</section>
+    <section class="contact section-shell" id="contact">
+      <div class="section-heading">
+        <span class="section-number">05 / CONTACT</span>
+        <span class="heading-rule"></span>
+        <span class="section-side">A NOTE TO SAY HELLO</span>
+      </div>
+      <div class="contact-content">
+        <p class="eyebrow">THANK YOU FOR STOPPING BY</p>
+        <h2>Let's keep in<br><em>touch.</em></h2>
+        <p class="body-copy">謝謝你來到我的小小角落。期待未來有更多交流與新的可能。</p>
+        <a class="text-link" href="#top">BACK TO TOP <span>↑</span></a>
+      </div>
+      <div class="contact-signature">Christa Chan<span>© 2026</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>CH. / PERSONAL JOURNAL</span>
+    <span>MADE WITH CURIOSITY & CARE</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(
+      '.about-grid, .interest-card, .work-card, .contact-content'
+    ).forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
+
+
