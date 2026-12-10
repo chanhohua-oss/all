@@ -286,3 +286,73 @@ h2 { font: 400 clamp(38px, 5vw, 66px)/1.16 var(--serif); letter-spacing: -.045em
   }
 }
 
+/* ACTIVITY CALENDAR */
+.calendar-section {
+  padding: 100px 0;
+}
+
+.calendar-intro {
+  max-width: 680px;
+  margin-bottom: 50px;
+}
+
+.calendar-intro h2 {
+  margin: 12px 0 20px;
+}
+
+.calendar-intro p {
+  line-height: 1.8;
+}
+
+.calendar-cover {
+  max-width: 720px;
+  margin: 0 auto 70px;
+  text-align: center;
+}
+
+.calendar-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.calendar-cover p,
+.calendar-item p {
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.calendar-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.calendar-item p {
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .calendar-section {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+}
