@@ -305,8 +305,8 @@ h2 { font: 400 clamp(38px, 5vw, 66px)/1.16 var(--serif); letter-spacing: -.045em
 }
 
 .calendar-cover {
-  max-width: 720px;
-  margin: 0 auto 70px;
+  max-width: 480px;
+  margin: 0 auto 60px;
   text-align: center;
 }
 
@@ -326,8 +326,10 @@ h2 { font: 400 clamp(38px, 5vw, 66px)/1.16 var(--serif); letter-spacing: -.045em
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .calendar-item img {
