@@ -177,18 +177,57 @@
         padding: 15px 0;
       }
     }
+    /* BUSINESS CARD SECTION */
+
+.business-card-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin: 30px 0 70px;
+}
+
+.business-card-gallery figure {
+  margin: 0;
+}
+
+.business-card-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.business-card-gallery figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(41, 39, 37, 0.2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #81786f;
+}
+
+@media (max-width: 700px) {
+  .business-card-gallery {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
   </style>
 </head>
 
 <body>
   <header class="site-header">
     <a class="brand" href="#top">CH<span>.</span></a>
-    <nav aria-label="主選單">
-      <a href="#about">ABOUT</a>
-      <a href="#interests">INTERESTS</a>
-      <a href="#works">WORKS</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
+   <nav aria-label="主選單">
+  <a href="#about">ABOUT</a>
+  <a href="#interests">INTERESTS</a>
+  <a href="#works">WORKS</a>
+  <a href="#business-card">CARD</a>
+  <a href="#contact">CONTACT</a>
+</nav>
     <span class="header-note">PERSONAL JOURNAL · 2026</span>
   </header>
 
@@ -435,7 +474,43 @@
   </a>
 </section>
 
+<!-- BUSINESS CARD -->
+<section class="business-card-section section-shell" id="business-card">
 
+  <div class="section-heading">
+    <span class="section-number">05 / BUSINESS CARD</span>
+    <span class="heading-rule"></span>
+    <span class="section-side">MY PERSONAL IDENTITY</span>
+  </div>
+
+  <div class="works-intro">
+    <h2>A card of<br><em>my identity.</em></h2>
+    <p class="body-copy">
+      A small introduction to who I am, expressed through visual design.
+    </p>
+  </div>
+
+  <div class="business-card-gallery">
+
+    <figure>
+      <img src="名片正面.png" alt="Christa Chan 名片正面">
+      <figcaption>
+        <span>01 / FRONT</span>
+        <span>BUSINESS CARD</span>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="名片背面.png" alt="Christa Chan 名片背面">
+      <figcaption>
+        <span>02 / BACK</span>
+        <span>BUSINESS CARD</span>
+      </figcaption>
+    </figure>
+
+  </div>
+
+</section>
     <section class="contact section-shell" id="contact">
       <div class="section-heading">
         <span class="section-number">05 / CONTACT</span>
